@@ -6,12 +6,15 @@
 <!-- VERSIÓN DE PRUEBA: quitar esta línea al publicar la versión final -->
 <meta name="robots" content="noindex, nofollow">
 <title>Bahareque · Joya de Cerén — Sistema constructivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#ece6dc; --paper:#f7f3ec; --ink:#2a251f; --muted:#7a7066; --line:#d6cdbf;
     --accent:#b0532c; --accent-soft:#e9d3c4;
-    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-    --sans: "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    --serif: "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --sans: "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
@@ -22,13 +25,14 @@
   #beta{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
     background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-weight:600;pointer-events:none;z-index:5}
   header .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  header h1{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:6px 0 4px}
+  header h1{font-family:var(--serif);font-weight:600;font-size:29px;line-height:1.1;letter-spacing:-.025em;margin:6px 0 4px}
   header p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
 
   /* Índice: sistemas y elementos */
   nav#systems{position:fixed;left:20px;top:175px;width:250px;max-height:calc(100vh - 255px);overflow:auto;display:flex;flex-direction:column;gap:2px;padding-right:4px}
   .sys-btn,.el-btn{all:unset;cursor:pointer;display:grid;align-items:center;border-radius:8px;transition:background .2s,opacity .3s,color .2s}
-  .sys-btn{grid-template-columns:28px 1fr 14px;gap:6px;padding:9px 10px;font-size:14.5px;font-family:var(--serif)}
+  .sys-btn{grid-template-columns:28px 1fr 14px;gap:6px;padding:9px 10px;font-size:14px;font-weight:600;font-family:var(--serif)}
+  .sys-btn .num{font-weight:400}
   .sys-btn .num{color:var(--muted);font-size:13px}
   .sys-btn .caret{color:var(--muted);font-size:10px;transition:transform .3s}
   .sys.open .sys-btn .caret{transform:rotate(90deg)}
@@ -67,7 +71,7 @@
   #panel .crumb{all:unset;cursor:pointer;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
   #panel .crumb:hover{text-decoration:underline}
   #panel .crumb.static{cursor:default;text-decoration:none}
-  #panel h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:6px 0 0;line-height:1.15}
+  #panel h2{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:6px 0 0;line-height:1.15}
   #panel .close{all:unset;position:absolute;top:16px;right:16px;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--muted)}
   #panel .close:hover{background:var(--bg);color:var(--ink)}
   #panel .body{padding:18px 26px 30px;overflow:auto;flex:1}
@@ -75,7 +79,7 @@
   #panel .body.in > *{opacity:1;transform:none}
   #panel .body.in > *:nth-child(2){transition-delay:.05s} #panel .body.in > *:nth-child(3){transition-delay:.1s}
   #panel .body.in > *:nth-child(n+4){transition-delay:.15s}
-  #panel .lead{font-family:var(--serif);font-size:17px;line-height:1.5;margin:0 0 18px}
+  #panel .lead{font-family:var(--serif);font-size:16.5px;font-weight:400;line-height:1.55;letter-spacing:-.01em;margin:0 0 18px}
   #panel h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px;font-weight:600}
   #panel p{font-size:14px;line-height:1.6;margin:0 0 10px}
   #panel ul{margin:0;padding:0;list-style:none}
@@ -111,7 +115,8 @@
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"
 }}
 </script>
 </head>
@@ -150,6 +155,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
+// Selección con el mouse acelerada (árbol de volúmenes en lugar de probar cada triángulo)
+THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
+THREE.Mesh.prototype.raycast = acceleratedRaycast;
 
 /* =====================================================================
    1. CONTENIDO
@@ -180,12 +189,13 @@ const SISTEMAS = [
       el('Fijaciones',   'Fijaciones',          '#3d3d3d'),
       el('Apoyos',       'Apoyos del alero',    '#8a8a87'),
     ]},
-  { id:'cerramientos', nombre:'Cerramientos', despiece:[0,0.25,0],
+  { id:'cerramientos', nombre:'Cerramientos', despiece:[0,0,0],
     lead:'', descripcion:'', imagenes:[],
     elementos:[
-      el('Muros', 'Muros', '#d9c69e'),
+      // radial: cada muro se separa hacia afuera según su cara (despiece = distancia relativa)
+      { ...el('Muros', 'Muros', '#d9c69e'), radial:0.32 },
     ]},
-  { id:'cubierta', nombre:'Cubierta', despiece:[0,0.85,0],
+  { id:'cubierta', nombre:'Cubierta', despiece:[0,0.55,0],
     lead:'', descripcion:'', imagenes:[],
     elementos:[
       el('Corona',   'Corona',    '#8a6a4a'),
@@ -210,15 +220,22 @@ const POR_CAPA = Object.fromEntries(ELEMENTOS.map(e=>[e.capa, e]));
    2. ESCENA
    ===================================================================== */
 const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;     // la sombra solo se recalcula cuando algo se mueve
+
+// Dibujar solo cuando algo cambia (no 60 veces por segundo sin necesidad)
+let needsRender = true;
+const invalidate = ()=> { needsRender = true; };
+const updateShadows = ()=> { renderer.shadowMap.needsUpdate = true; needsRender = true; };
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 document.getElementById('stage').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
+window.__visor = { renderer, scene };   // para diagnóstico desde la consola
 scene.background = new THREE.Color('#ece6dc');
 
 const camera = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 0.1, 2000);
@@ -227,6 +244,7 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.maxPolarAngle = Math.PI*0.52;
 controls.autoRotateSpeed = 0.6;
+controls.addEventListener('change', invalidate);
 
 scene.add(new THREE.HemisphereLight('#fff7ea', '#8a7a66', 1.15));
 const sun = new THREE.DirectionalLight('#fff1dc', 2.1);
@@ -253,6 +271,42 @@ for (const e of ELEMENTOS){
    ===================================================================== */
 const world = new THREE.Group();
 scene.add(world);
+
+// Divide la geometría de los muros en sus caras (oeste, este, sur, norte) según la posición
+// de cada triángulo respecto al perímetro. Coordenadas locales de Rhino: X e Y horizontales.
+function separarPorCaras(geom){
+  const pos = geom.attributes.position, nor = geom.attributes.normal;
+  const idx = geom.index ? geom.index.array : [...Array(pos.count).keys()];
+  geom.computeBoundingBox();
+  const {min, max} = geom.boundingBox;
+  const band = 0.15 * Math.min(max.x-min.x, max.y-min.y);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+  const grupos = new Map();
+  for (let t=0;t<idx.length;t+=3){
+    a.fromBufferAttribute(pos, idx[t]); b.fromBufferAttribute(pos, idx[t+1]); c.fromBufferAttribute(pos, idx[t+2]);
+    n.subVectors(c,b).cross(a.clone().sub(b)).normalize();
+    const cx = (a.x+b.x+c.x)/3, cy = (a.y+b.y+c.y)/3;
+    const d = { O:cx-min.x, E:max.x-cx, S:cy-min.y, N:max.y-cy };
+    let cand = Object.keys(d).filter(k=> d[k] < band);
+    if (cand.length > 1){   // esquina: decidir por la orientación de la cara
+      const enX = Math.abs(n.x) >= Math.abs(n.y);
+      const pref = cand.filter(k=> enX ? (k==='O'||k==='E') : (k==='S'||k==='N'));
+      if (pref.length) cand = pref;
+    }
+    const lado = (cand.length ? cand : Object.keys(d)).reduce((p,k)=> d[k] < d[p] ? k : p);
+    if (!grupos.has(lado)) grupos.set(lado, []);
+    grupos.get(lado).push(idx[t], idx[t+1], idx[t+2]);
+  }
+  return [...grupos.values()].map(tri=>{
+    const p = new Float32Array(tri.length*3), n = new Float32Array(tri.length*3);
+    tri.forEach((v,k)=>{ p[k*3]=pos.getX(v); p[k*3+1]=pos.getY(v); p[k*3+2]=pos.getZ(v);
+      if(nor){ n[k*3]=nor.getX(v); n[k*3+1]=nor.getY(v); n[k*3+2]=nor.getZ(v); } });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(p,3));
+    if (nor) g.setAttribute('normal', new THREE.BufferAttribute(n,3)); else g.computeVertexNormals();
+    return g;
+  });
+}
 
 new GLTFLoader().load('modelo/bahareque.glb', gltf=>{
   gltf.scene.updateMatrixWorld(true);
@@ -293,11 +347,29 @@ new GLTFLoader().load('modelo/bahareque.glb', gltf=>{
       mesh.userData.el = e;
       node.add(mesh); e.meshes.push(mesh); pickables.push(mesh);
     }
-    const eg = new THREE.BufferGeometry();
-    eg.setAttribute('position', new THREE.Float32BufferAttribute(edgePos,3));
-    const lines = new THREE.LineSegments(eg, e.emat);
-    lines.raycast = ()=>{};
-    node.add(lines);
+    e.lines = [];
+    if (e.radial){
+      // Separar el elemento en sus caras (cada muro) para el despiece hacia afuera
+      const piezas = [];
+      for (const m of e.meshes) for (const g of separarPorCaras(m.geometry)){
+        const pm = new THREE.Mesh(g, e.mat);
+        pm.castShadow = pm.receiveShadow = true; pm.userData.el = e;
+        const ln = new THREE.LineSegments(new THREE.EdgesGeometry(g, 35), e.emat);
+        ln.raycast = ()=>{}; pm.add(ln); e.lines.push(ln);
+        piezas.push(pm);
+      }
+      for (const m of e.meshes){ node.remove(m); pickables.splice(pickables.indexOf(m),1); }
+      e.meshes = piezas;
+      for (const pm of piezas){ node.add(pm); pickables.push(pm); }
+    } else {
+      const eg = new THREE.BufferGeometry();
+      eg.setAttribute('position', new THREE.Float32BufferAttribute(edgePos,3));
+      const lines = new THREE.LineSegments(eg, e.emat);
+      lines.raycast = ()=>{};
+      node.add(lines); e.lines.push(lines);
+    }
+    for (const m of e.meshes) m.geometry.computeBoundsTree();
+    for (const ln of e.lines) ln.visible = false;
   }
 
   // Centrar el modelo y apoyarlo en y = 0
@@ -309,6 +381,16 @@ new GLTFLoader().load('modelo/bahareque.glb', gltf=>{
   const size = box.getSize(new THREE.Vector3());
   modelSize = size.length();
   for (const e of ELEMENTOS) if (e.node) e.node.userData.home = e.node.position.clone();
+
+  // Dirección "hacia afuera" de cada pieza radial: eje horizontal dominante desde el centro
+  for (const e of ELEMENTOS) if (e.radial && e.node){
+    const qInv = e.node.getWorldQuaternion(new THREE.Quaternion()).invert();
+    for (const pm of e.meshes){
+      const c = new THREE.Box3().setFromObject(pm).getCenter(new THREE.Vector3());
+      const d = Math.abs(c.x) > Math.abs(c.z) ? new THREE.Vector3(Math.sign(c.x),0,0) : new THREE.Vector3(0,0,Math.sign(c.z));
+      pm.userData.dir = d.applyQuaternion(qInv);
+    }
+  }
 
   // Cámara, luces y límites según el tamaño del modelo
   HOME.target.set(0, size.y*0.42, 0);
@@ -324,6 +406,7 @@ new GLTFLoader().load('modelo/bahareque.glb', gltf=>{
   ground.rotation.x = -Math.PI/2; ground.position.y = -0.001; ground.receiveShadow = true;
   scene.add(ground);
 
+  updateShadows();
   const ld = document.getElementById('loading');
   ld.style.opacity = 0; setTimeout(()=> ld.remove(), 700);
 }, xhr=>{
@@ -487,10 +570,12 @@ function resaltar(list){
     const on = (list && list.includes(e)) || (act.includes(e) && sel);
     e.mat.emissive.set(on ? (act.includes(e) ? '#3a1c0c' : '#2a1a0c') : 0);
   }
+  invalidate();
 }
 
 // Selección con el mouse
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+ray.firstHitOnly = true;
 const tip = document.getElementById('tip');
 function pick(ev){
   const r = renderer.domElement.getBoundingClientRect();
@@ -502,14 +587,15 @@ function pick(ev){
   return hit ? hit.object.userData.el : null;
 }
 const cv = renderer.domElement;
-cv.addEventListener('pointermove', ev=>{
-  if (ev.buttons) return;
+let pendingMove = null;   // se procesa una sola vez por cuadro
+cv.addEventListener('pointermove', ev=>{ if (!ev.buttons) pendingMove = ev; });
+function procesarMovimiento(ev){
   const e = pick(ev);
   if (e !== (hoverSet?.length===1 ? hoverSet[0] : null)) resaltar(e ? [e] : null);
   cv.style.cursor = e ? 'pointer' : 'grab';
   if (e){ tip.innerHTML = `${e.nombre}<small>${e.sistema.nombre}</small>`; tip.style.left = ev.clientX+'px'; tip.style.top = ev.clientY+'px'; tip.style.opacity = 1; }
   else tip.style.opacity = 0;
-});
+}
 cv.addEventListener('pointerleave', ()=>{ tip.style.opacity=0; resaltar(null); });
 let downAt = null;
 cv.addEventListener('pointerdown', ev=>{ downAt=[ev.clientX,ev.clientY]; controls.autoRotate=false; btnRotate.classList.remove('on'); });
@@ -547,23 +633,36 @@ function frame(now){
   if (camTween) camTween(now);
 
   for (const e of ELEMENTOS){
+    if (e.fade === e.fadeTarget) continue;          // nada que animar en este elemento
+    const wasSolid = e.fade < .5;
     e.fade += (e.fadeTarget - e.fade) * Math.min(1, dt*5);
     if (Math.abs(e.fade - e.fadeTarget) < .002) e.fade = e.fadeTarget;
     const ghost = e.fade > 0.001;
     e.gmat.color.lerpColors(e.base, GREY, Math.min(1, e.fade*1.4));
     e.gmat.opacity = 1 - 0.93*e.fade;
     e.emat.opacity = 0.16*e.fade;
+    for (const ln of e.lines) ln.visible = ghost;   // las aristas solo existen en modo fantasma
     for (const m of e.meshes){ m.material = ghost ? e.gmat : e.mat; m.castShadow = e.fade < .5; }
+    if (wasSolid !== (e.fade < .5)) updateShadows();
+    needsRender = true;
   }
 
-  explode += (explodeTarget - explode) * Math.min(1, dt*6);
-  for (const e of ELEMENTOS) if (e.node?.userData.home){
-    off.fromArray(e.sistema.despiece).multiplyScalar(explode*modelSize);
-    e.node.position.copy(e.node.userData.home).add(off);
+  if (explode !== explodeTarget){
+    explode += (explodeTarget - explode) * Math.min(1, dt*6);
+    if (Math.abs(explode - explodeTarget) < .001) explode = explodeTarget;
+    for (const e of ELEMENTOS) if (e.node?.userData.home){
+      off.fromArray(e.sistema.despiece).multiplyScalar(explode*modelSize);
+      e.node.position.copy(e.node.userData.home).add(off);
+      if (e.radial) for (const pm of e.meshes) if (pm.userData.dir)
+        pm.position.copy(pm.userData.dir).multiplyScalar(explode*modelSize*e.radial);
+    }
+    updateShadows();
   }
 
-  controls.update();
-  renderer.render(scene, camera);
+  if (pendingMove){ procesarMovimiento(pendingMove); pendingMove = null; }
+  if (controls.update()) needsRender = true;
+  if (camTween || controls.autoRotate) needsRender = true;
+  if (needsRender){ renderer.render(scene, camera); needsRender = false; }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -571,6 +670,7 @@ requestAnimationFrame(frame);
 addEventListener('resize', ()=>{
   camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
+  invalidate();
 });
 </script>
 </body>
