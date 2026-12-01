@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- VERSIÓN DE PRUEBA: quitar esta línea al publicar la versión final -->
+<meta name="robots" content="noindex, nofollow">
+<title>Bahareque · Joya de Cerén — Sistema constructivo</title>
+<style>
+  :root{
+    --bg:#ece6dc; --paper:#f7f3ec; --ink:#2a251f; --muted:#7a7066; --line:#d6cdbf;
+    --accent:#b0532c; --accent-soft:#e9d3c4;
+    --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans: "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden}
+  #stage{position:fixed;inset:0}
+  canvas{display:block}
+
+  header{position:fixed;top:24px;left:28px;pointer-events:none;max-width:320px}
+  #beta{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-weight:600;pointer-events:none;z-index:5}
+  header .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  header h1{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:6px 0 4px}
+  header p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+
+  /* Índice: sistemas y elementos */
+  nav#systems{position:fixed;left:20px;top:175px;width:250px;max-height:calc(100vh - 255px);overflow:auto;display:flex;flex-direction:column;gap:2px;padding-right:4px}
+  .sys-btn,.el-btn{all:unset;cursor:pointer;display:grid;align-items:center;border-radius:8px;transition:background .2s,opacity .3s,color .2s}
+  .sys-btn{grid-template-columns:28px 1fr 14px;gap:6px;padding:9px 10px;font-size:14.5px;font-family:var(--serif)}
+  .sys-btn .num{color:var(--muted);font-size:13px}
+  .sys-btn .caret{color:var(--muted);font-size:10px;transition:transform .3s}
+  .sys.open .sys-btn .caret{transform:rotate(90deg)}
+  .sys-btn:hover,.el-btn:hover{background:rgba(255,255,255,.55)}
+  .sys-btn.active{background:var(--paper);box-shadow:0 1px 0 var(--line)}
+  .sys-btn.active .num{color:var(--accent)}
+  .els{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+  .sys.open .els{grid-template-rows:1fr}
+  .els > div{overflow:hidden;display:flex;flex-direction:column;gap:1px;padding-left:30px}
+  .el-btn{grid-template-columns:10px 1fr;gap:9px;padding:6px 10px;font-size:13px;color:#4a433b}
+  .el-btn .chip{width:10px;height:10px;border-radius:3px}
+  .el-btn.active{background:var(--paper);color:var(--ink);font-weight:600}
+  body.has-sel .el-btn:not(.active):not(.in-sel){opacity:.6}
+
+  #controls{position:fixed;left:28px;bottom:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .btn{all:unset;cursor:pointer;font-size:12.5px;padding:9px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);transition:background .2s,border-color .2s}
+  .btn:hover{border-color:var(--ink)}
+  .btn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .slider{display:flex;align-items:center;gap:10px;font-size:12.5px;padding:6px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+  .slider input{accent-color:var(--accent);width:120px}
+
+  #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;padding:5px 9px;border-radius:6px;transform:translate(12px,12px);opacity:0;transition:opacity .15s;white-space:nowrap}
+  #tip small{opacity:.6;margin-left:6px}
+
+  #loading{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity .6s}
+  #loading div{font-family:var(--serif);font-size:16px;color:var(--muted)}
+  #loading .bar{width:180px;height:2px;background:var(--line);margin-top:12px;border-radius:2px;overflow:hidden}
+  #loading .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+
+  /* Panel de detalle */
+  aside#panel{position:fixed;top:16px;right:16px;bottom:16px;width:410px;background:var(--paper);border-radius:14px;
+    box-shadow:0 20px 50px -20px rgba(40,30,20,.35);transform:translateX(calc(100% + 30px));transition:transform .6s cubic-bezier(.2,.8,.2,1);
+    display:flex;flex-direction:column;overflow:hidden}
+  body.has-sel aside#panel{transform:none}
+  #panel .top{padding:20px 56px 14px 26px;border-bottom:1px solid var(--line);position:relative}
+  #panel .crumb{all:unset;cursor:pointer;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  #panel .crumb:hover{text-decoration:underline}
+  #panel .crumb.static{cursor:default;text-decoration:none}
+  #panel h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:6px 0 0;line-height:1.15}
+  #panel .close{all:unset;position:absolute;top:16px;right:16px;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--muted)}
+  #panel .close:hover{background:var(--bg);color:var(--ink)}
+  #panel .body{padding:18px 26px 30px;overflow:auto;flex:1}
+  #panel .body > *{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+  #panel .body.in > *{opacity:1;transform:none}
+  #panel .body.in > *:nth-child(2){transition-delay:.05s} #panel .body.in > *:nth-child(3){transition-delay:.1s}
+  #panel .body.in > *:nth-child(n+4){transition-delay:.15s}
+  #panel .lead{font-family:var(--serif);font-size:17px;line-height:1.5;margin:0 0 18px}
+  #panel h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px;font-weight:600}
+  #panel p{font-size:14px;line-height:1.6;margin:0 0 10px}
+  #panel ul{margin:0;padding:0;list-style:none}
+  #panel li{font-size:14px;line-height:1.5;padding:7px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
+  #panel li span:last-child{color:var(--muted);text-align:right}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{all:unset;cursor:pointer;font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;gap:7px}
+  .chips button:hover{border-color:var(--ink)}
+  .chips i{width:9px;height:9px;border-radius:2px;display:block}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gallery figure{margin:0}
+  .gallery figure.wide{grid-column:1 / -1}
+  .gallery img,.gallery .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:var(--bg)}
+  .gallery .ph{display:grid;place-items:center;border:1.5px dashed var(--line);color:var(--muted);font-size:12px;text-align:center;padding:10px}
+  .gallery figcaption{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.35}
+  .draft{display:inline-block;font-size:10.5px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;margin-top:10px}
+  .navrow{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
+  .navrow .btn{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  @media (max-width: 820px){
+    header{left:16px;top:16px} header p{display:none}
+    nav#systems{top:auto;bottom:70px;left:12px;right:12px;width:auto;max-height:none;flex-direction:row;overflow-x:auto}
+    .els{display:none}
+    .sys-btn{grid-template-columns:auto;white-space:nowrap} .sys-btn .num,.sys-btn .caret{display:none}
+    #controls{left:12px;bottom:16px}
+    aside#panel{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:58vh;transform:translateY(110%)}
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<!-- VERSIÓN DE PRUEBA: quitar esta línea al publicar la versión final -->
+<div id="beta">Versión de prueba</div>
+<div id="loading"><div>Cargando modelo…<div class="bar"><i id="loadbar"></i></div></div></div>
+
+<header>
+  <div class="kicker">Arquitectura en tierra</div>
+  <h1>Bahareque<br>Joya de Cerén</h1>
+  <p>Explora el sistema constructivo. Haz clic en un elemento del modelo o en la lista para ver cómo funciona.</p>
+</header>
+
+<nav id="systems"></nav>
+
+<div id="controls">
+  <button class="btn" id="btnReset">↺ Vista general</button>
+  <label class="slider">Despiece <input type="range" id="explode" min="0" max="1" step="0.01" value="0"></label>
+  <button class="btn" id="btnRotate">Rotación auto</button>
+</div>
+
+<div id="tip"></div>
+
+<aside id="panel" aria-live="polite">
+  <div class="top">
+    <button class="crumb" id="pCrumb"></button>
+    <h2 id="pTitle"></h2>
+    <button class="close" id="pClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="body" id="pBody"></div>
+</aside>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* =====================================================================
+   1. CONTENIDO
+   Sistemas → elementos. "capa" = nombre de la capa en Rhino.
+   La asignación de capas a sistemas es PROVISIONAL.
+   Textos e imágenes: se irán completando sistema por sistema.
+   ===================================================================== */
+const PENDIENTE = 'Contenido pendiente.';
+const el = (capa, nombre, color) => ({ capa, nombre, color, lead:'', funcion:'', materiales:[], imagenes:[] });
+
+const SISTEMAS = [
+  { id:'cimentacion', nombre:'Cimentación', despiece:[0,-0.45,0],
+    lead:'', descripcion:'', imagenes:[],
+    elementos:[
+      el('Cimientos',     'Cimientos',          '#6f6b65'),
+      el('Refuerzo',      'Refuerzo',           '#45423e'),
+      el('Sobrecimiento', 'Sobrecimiento',      '#9a948b'),
+      el('Base',          'Suelo — base',       '#b8a487'),
+      el('Acabado',       'Suelo — acabado',    '#cfbb9b'),
+    ]},
+  { id:'estructura', nombre:'Estructura', despiece:[0,0,0],
+    lead:'', descripcion:'', imagenes:[],
+    elementos:[
+      el('Columnas',     'Columnas',            '#b98d5f'),
+      el('Verticales',   'Verticales',          '#9a6a3f'),
+      el('Horizontales', 'Horizontales',        '#7b5232'),
+      el('Diagonales',   'Diagonales',          '#a8743f'),
+      el('Fijaciones',   'Fijaciones',          '#3d3d3d'),
+      el('Apoyos',       'Apoyos del alero',    '#8a8a87'),
+    ]},
+  { id:'cerramientos', nombre:'Cerramientos', despiece:[0,0.25,0],
+    lead:'', descripcion:'', imagenes:[],
+    elementos:[
+      el('Muros', 'Muros', '#d9c69e'),
+    ]},
+  { id:'cubierta', nombre:'Cubierta', despiece:[0,0.85,0],
+    lead:'', descripcion:'', imagenes:[],
+    elementos:[
+      el('Corona',   'Corona',    '#8a6a4a'),
+      el('Vigas',    'Vigas',     '#6b4426'),
+      el('Correas',  'Correas',   '#7a4e2a'),
+      el('Cenefas',  'Cenefas',   '#946036'),
+      el('Teja',     'Teja',      '#b4583a'),
+      el('Amarres',  'Amarres',   '#5c5c5c'),
+      el('Cumbrera', 'Cumbrera',  '#9c9b97'),
+    ]},
+];
+
+// Índices auxiliares
+const ELEMENTOS = [];
+SISTEMAS.forEach((s,i)=>{
+  s.n = String(i+1).padStart(2,'0');
+  s.elementos.forEach(e=>{ e.sistema = s; e.id = 'el-'+e.capa; ELEMENTOS.push(e); });
+});
+const POR_CAPA = Object.fromEntries(ELEMENTOS.map(e=>[e.capa, e]));
+
+/* =====================================================================
+   2. ESCENA
+   ===================================================================== */
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.getElementById('stage').appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#ece6dc');
+
+const camera = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, 0.1, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI*0.52;
+controls.autoRotateSpeed = 0.6;
+
+scene.add(new THREE.HemisphereLight('#fff7ea', '#8a7a66', 1.15));
+const sun = new THREE.DirectionalLight('#fff1dc', 2.1);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+sun.shadow.bias = -0.0004;
+scene.add(sun, sun.target);
+
+const GREY = new THREE.Color('#9d978e');
+const pickables = [];
+const HOME = { pos:new THREE.Vector3(), target:new THREE.Vector3() };
+let modelSize = 1;
+
+for (const e of ELEMENTOS){
+  e.base = new THREE.Color(e.color);
+  e.mat  = new THREE.MeshStandardMaterial({color:e.base, roughness:.9, metalness:0, side:THREE.DoubleSide});
+  e.gmat = new THREE.MeshStandardMaterial({color:e.base.clone(), roughness:1, transparent:true, opacity:1, depthWrite:false, side:THREE.DoubleSide});
+  e.emat = new THREE.LineBasicMaterial({color:'#6b645b', transparent:true, opacity:0, depthWrite:false});
+  e.meshes = []; e.fade = 0; e.fadeTarget = 0;
+}
+
+/* =====================================================================
+   3. CARGA DEL MODELO (exportado desde Rhino: un nodo por capa)
+   ===================================================================== */
+const world = new THREE.Group();
+scene.add(world);
+
+new GLTFLoader().load('modelo/bahareque.glb', gltf=>{
+  gltf.scene.updateMatrixWorld(true);
+  const root = gltf.scene.getObjectByName('Modelo') || gltf.scene;
+  const layerNodes = [...root.children];
+
+  for (const node of layerNodes){
+    const e = POR_CAPA[node.name];
+    if (!e){ console.warn('Capa sin sistema asignado:', node.name); node.visible=false; continue; }
+    world.attach(node);                 // hornea la rotación Z-up → Y-up
+    e.node = node;
+
+    // Agrupar piezas que comparten geometría (bloques de Rhino) en InstancedMesh
+    const groups = new Map();
+    for (const m of [...node.children]) if (m.isMesh){
+      if (!groups.has(m.geometry)) groups.set(m.geometry, []);
+      groups.get(m.geometry).push(m);
+    }
+    const edgePos = [];
+    for (const [geom, list] of groups){
+      const edges = new THREE.EdgesGeometry(geom, 35).attributes.position.array;
+      let mesh;
+      if (list.length > 1){
+        mesh = new THREE.InstancedMesh(geom, e.mat, list.length);
+        list.forEach((m,i)=>{ m.updateMatrix(); mesh.setMatrixAt(i, m.matrix); node.remove(m); });
+        mesh.instanceMatrix.needsUpdate = true;
+        mesh.computeBoundingSphere(); mesh.computeBoundingBox?.();
+      } else { mesh = list[0]; mesh.material = e.mat; node.remove(mesh); }
+      // aristas fusionadas (para el modo fantasma)
+      const v = new THREE.Vector3();
+      for (const m of list){
+        m.updateMatrix();
+        for (let i=0;i<edges.length;i+=3){ v.set(edges[i],edges[i+1],edges[i+2]).applyMatrix4(m.matrix); edgePos.push(v.x,v.y,v.z); }
+      }
+      if (list.length===1){ mesh.position.set(0,0,0); mesh.quaternion.identity(); mesh.scale.set(1,1,1);
+        mesh.geometry = geom.clone().applyMatrix4(list[0].matrix); }
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.userData.el = e;
+      node.add(mesh); e.meshes.push(mesh); pickables.push(mesh);
+    }
+    const eg = new THREE.BufferGeometry();
+    eg.setAttribute('position', new THREE.Float32BufferAttribute(edgePos,3));
+    const lines = new THREE.LineSegments(eg, e.emat);
+    lines.raycast = ()=>{};
+    node.add(lines);
+  }
+
+  // Centrar el modelo y apoyarlo en y = 0
+  const box = new THREE.Box3().setFromObject(world);
+  const c = box.getCenter(new THREE.Vector3());
+  world.position.set(-c.x, -box.min.y, -c.z);
+  world.updateMatrixWorld(true);
+  box.setFromObject(world);
+  const size = box.getSize(new THREE.Vector3());
+  modelSize = size.length();
+  for (const e of ELEMENTOS) if (e.node) e.node.userData.home = e.node.position.clone();
+
+  // Cámara, luces y límites según el tamaño del modelo
+  HOME.target.set(0, size.y*0.42, 0);
+  HOME.pos.copy(HOME.target).add(new THREE.Vector3(-1.05, 0.72, 1.0).normalize().multiplyScalar(modelSize*1.75));
+  camera.position.copy(HOME.pos); controls.target.copy(HOME.target);
+  camera.near = modelSize/200; camera.far = modelSize*20; camera.updateProjectionMatrix();
+  controls.minDistance = modelSize*0.15; controls.maxDistance = modelSize*4;
+  scene.fog = new THREE.Fog('#ece6dc', modelSize*3, modelSize*7);
+  sun.position.set(-modelSize*0.5, modelSize*1.2, modelSize*0.7);
+  const sc = sun.shadow.camera, r = modelSize*0.9;
+  Object.assign(sc, {left:-r,right:r,top:r,bottom:-r,near:modelSize*0.1,far:modelSize*4}); sc.updateProjectionMatrix();
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(modelSize*3, 64), new THREE.ShadowMaterial({opacity:.18}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -0.001; ground.receiveShadow = true;
+  scene.add(ground);
+
+  document.getElementById('loading').style.opacity = 0;
+}, xhr=>{
+  if (xhr.total) document.getElementById('loadbar').style.width = (100*xhr.loaded/xhr.total)+'%';
+}, err=>{
+  console.error(err);
+  document.querySelector('#loading div').textContent = 'No se pudo cargar el modelo (abre la página desde un servidor).';
+});
+
+/* =====================================================================
+   4. ÍNDICE LATERAL
+   ===================================================================== */
+const nav = document.getElementById('systems');
+for (const s of SISTEMAS){
+  const wrap = document.createElement('div'); wrap.className = 'sys';
+  const b = document.createElement('button'); b.className = 'sys-btn';
+  b.innerHTML = `<span class="num">${s.n}</span><span>${s.nombre}</span><span class="caret">▶</span>`;
+  b.onclick = ()=> (sel && sel.tipo==='sis' && sel.obj===s) ? reset() : seleccionar(s);
+  b.onmouseenter = ()=> resaltar(s.elementos);
+  b.onmouseleave = ()=> resaltar(null);
+  const els = document.createElement('div'); els.className='els';
+  const inner = document.createElement('div');
+  for (const e of s.elementos){
+    const eb = document.createElement('button'); eb.className='el-btn';
+    eb.innerHTML = `<span class="chip" style="background:${e.color}"></span><span>${e.nombre}</span>`;
+    eb.onclick = ()=> seleccionar(e);
+    eb.onmouseenter = ()=> resaltar([e]);
+    eb.onmouseleave = ()=> resaltar(null);
+    e.btn = eb; inner.appendChild(eb);
+  }
+  els.appendChild(inner); wrap.append(b, els); nav.appendChild(wrap);
+  s.wrap = wrap; s.btn = b;
+}
+
+/* =====================================================================
+   5. PANEL
+   ===================================================================== */
+const pCrumb = document.getElementById('pCrumb'), pTitle = document.getElementById('pTitle'), pBody = document.getElementById('pBody');
+const galeria = imgs => {
+  const list = imgs.length ? imgs : [{src:'',cap:''},{src:'',cap:''}];
+  return `<div class="gallery">${list.map((im,k)=>`<figure class="${k===0&&list.length%2?'wide':''}">
+    ${im.src ? `<img src="${im.src}" alt="${im.cap||''}" loading="lazy">` : `<div class="ph">Imagen pendiente</div>`}
+    ${im.cap?`<figcaption>${im.cap}</figcaption>`:''}</figure>`).join('')}</div>`;
+};
+const pendiente = txt => txt || `<span style="color:var(--muted)">${PENDIENTE}</span>`;
+
+function llenarPanel(){
+  if (sel.tipo==='sis'){
+    const s = sel.obj;
+    pCrumb.textContent = `${s.n} · Sistema`; pCrumb.classList.add('static'); pCrumb.onclick = null;
+    pTitle.textContent = s.nombre;
+    const i = SISTEMAS.indexOf(s), prev = SISTEMAS[(i-1+SISTEMAS.length)%SISTEMAS.length], next = SISTEMAS[(i+1)%SISTEMAS.length];
+    pBody.innerHTML = `
+      <p class="lead">${pendiente(s.lead)}</p>
+      <h3>Elementos</h3>
+      <div class="chips">${s.elementos.map(e=>`<button data-el="${e.capa}"><i style="background:${e.color}"></i>${e.nombre}</button>`).join('')}</div>
+      <h3>Cómo funciona</h3><p>${pendiente(s.descripcion)}</p>
+      <h3>Imágenes</h3>${galeria(s.imagenes)}
+      <div class="navrow">
+        <button class="btn" data-sis="${prev.id}">← ${prev.nombre}</button>
+        <button class="btn" data-sis="${next.id}">${next.nombre} →</button>
+      </div>`;
+  } else {
+    const e = sel.obj, s = e.sistema;
+    pCrumb.textContent = `← ${s.n} · ${s.nombre}`; pCrumb.classList.remove('static');
+    pCrumb.onclick = ()=> seleccionar(s);
+    pTitle.textContent = e.nombre;
+    const i = ELEMENTOS.indexOf(e), prev = ELEMENTOS[(i-1+ELEMENTOS.length)%ELEMENTOS.length], next = ELEMENTOS[(i+1)%ELEMENTOS.length];
+    pBody.innerHTML = `
+      <p class="lead">${pendiente(e.lead)}</p>
+      <h3>Cómo funciona</h3><p>${pendiente(e.funcion)}</p>
+      <h3>Materiales y medidas</h3>
+      ${e.materiales.length ? `<ul>${e.materiales.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>` : `<p>${pendiente('')}</p>`}
+      <h3>Imágenes</h3>${galeria(e.imagenes)}
+      <div class="navrow">
+        <button class="btn" data-el="${prev.capa}">← ${prev.nombre}</button>
+        <button class="btn" data-el="${next.capa}">${next.nombre} →</button>
+      </div>`;
+  }
+  pBody.querySelectorAll('[data-el]').forEach(b=> b.onclick = ()=> seleccionar(POR_CAPA[b.dataset.el]));
+  pBody.querySelectorAll('[data-sis]').forEach(b=> b.onclick = ()=> seleccionar(SISTEMAS.find(s=>s.id===b.dataset.sis)));
+  pBody.scrollTop = 0;
+  pBody.classList.remove('in'); void pBody.offsetWidth; pBody.classList.add('in');
+}
+
+/* =====================================================================
+   6. SELECCIÓN, FANTASMA Y CÁMARA
+   ===================================================================== */
+let sel = null, camTween = null;
+const activos = () => !sel ? [] : sel.tipo==='sis' ? sel.obj.elementos : [sel.obj];
+
+function seleccionar(obj){
+  sel = { tipo: obj.elementos ? 'sis' : 'el', obj };
+  const act = activos(), sis = sel.tipo==='sis' ? obj : obj.sistema;
+  document.body.classList.add('has-sel');
+  for (const e of ELEMENTOS){
+    e.fadeTarget = act.includes(e) ? 0 : 1;
+    e.btn.classList.toggle('active', sel.tipo==='el' && e===obj);
+    e.btn.classList.toggle('in-sel', act.includes(e));
+  }
+  for (const s of SISTEMAS){
+    s.wrap.classList.toggle('open', s===sis);
+    s.btn.classList.toggle('active', sel.tipo==='sis' && s===obj);
+  }
+  resaltar(null);
+  llenarPanel();
+  enfocar(act);
+}
+
+function reset(){
+  sel = null;
+  document.body.classList.remove('has-sel');
+  for (const e of ELEMENTOS){ e.fadeTarget = 0; e.btn.classList.remove('active','in-sel'); }
+  for (const s of SISTEMAS){ s.wrap.classList.remove('open'); s.btn.classList.remove('active'); }
+  volar(HOME.pos.clone(), HOME.target.clone());
+}
+
+function enfocar(els){
+  const b = new THREE.Box3();
+  els.forEach(e=> e.node && b.expandByObject(e.node));
+  if (b.isEmpty()) return;
+  const center = b.getCenter(new THREE.Vector3());
+  const radius = Math.max(b.getBoundingSphere(new THREE.Sphere()).radius, modelSize*0.08);
+  const fov = THREE.MathUtils.degToRad(camera.fov);
+  let dist = radius / Math.sin(fov/2) * 1.15;
+  dist = THREE.MathUtils.clamp(dist, modelSize*0.25, modelSize*2.2);
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  dir.y = Math.max(dir.y, 0.25); dir.normalize();
+  const pos = center.clone().add(dir.clone().multiplyScalar(dist));
+  if (innerWidth > 820){   // desplazar para que el objeto quede fuera del panel derecho
+    const right = new THREE.Vector3().crossVectors(dir, new THREE.Vector3(0,1,0)).normalize().negate();
+    const shift = dist * Math.tan(fov/2) * camera.aspect * (215/innerWidth) * 2;
+    pos.addScaledVector(right, shift); center.addScaledVector(right, shift);
+  }
+  volar(pos, center);
+}
+
+function volar(pos, target, dur=1300){
+  const p0 = camera.position.clone(), t0 = controls.target.clone(), start = performance.now();
+  camTween = now=>{
+    const k = Math.min(1, (now-start)/dur);
+    const e = k<.5 ? 4*k*k*k : 1-Math.pow(-2*k+2,3)/2;
+    camera.position.lerpVectors(p0, pos, e);
+    controls.target.lerpVectors(t0, target, e);
+    if (k>=1) camTween = null;
+  };
+}
+
+// Resaltado al pasar el cursor
+let hoverSet = null;
+function resaltar(list){
+  hoverSet = list;
+  const act = activos();
+  for (const e of ELEMENTOS){
+    const on = (list && list.includes(e)) || (act.includes(e) && sel);
+    e.mat.emissive.set(on ? (act.includes(e) ? '#3a1c0c' : '#2a1a0c') : 0);
+  }
+}
+
+// Selección con el mouse
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+const tip = document.getElementById('tip');
+function pick(ev){
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(mouse, camera);
+  const solid = pickables.filter(m=> m.userData.el.fade < .5);
+  let hit = ray.intersectObjects(solid, false)[0];
+  if (!hit) hit = ray.intersectObjects(pickables, false)[0];
+  return hit ? hit.object.userData.el : null;
+}
+const cv = renderer.domElement;
+cv.addEventListener('pointermove', ev=>{
+  if (ev.buttons) return;
+  const e = pick(ev);
+  if (e !== (hoverSet?.length===1 ? hoverSet[0] : null)) resaltar(e ? [e] : null);
+  cv.style.cursor = e ? 'pointer' : 'grab';
+  if (e){ tip.innerHTML = `${e.nombre}<small>${e.sistema.nombre}</small>`; tip.style.left = ev.clientX+'px'; tip.style.top = ev.clientY+'px'; tip.style.opacity = 1; }
+  else tip.style.opacity = 0;
+});
+cv.addEventListener('pointerleave', ()=>{ tip.style.opacity=0; resaltar(null); });
+let downAt = null;
+cv.addEventListener('pointerdown', ev=>{ downAt=[ev.clientX,ev.clientY]; controls.autoRotate=false; btnRotate.classList.remove('on'); });
+cv.addEventListener('pointerup', ev=>{
+  if (!downAt || Math.hypot(ev.clientX-downAt[0], ev.clientY-downAt[1]) > 5) return;
+  const e = pick(ev);
+  if (e){ if (!(sel && sel.obj===e)) seleccionar(e); } else if (sel) reset();
+});
+
+const btnRotate = document.getElementById('btnRotate');
+document.getElementById('btnReset').onclick = reset;
+document.getElementById('pClose').onclick = reset;
+btnRotate.onclick = ()=>{ controls.autoRotate = !controls.autoRotate; btnRotate.classList.toggle('on', controls.autoRotate); };
+addEventListener('keydown', ev=>{
+  if (ev.key==='Escape') reset();
+  if (sel && (ev.key==='ArrowRight'||ev.key==='ArrowLeft')){
+    const d = ev.key==='ArrowRight'?1:-1;
+    const list = sel.tipo==='sis' ? SISTEMAS : ELEMENTOS, i = list.indexOf(sel.obj);
+    seleccionar(list[(i+d+list.length)%list.length]);
+  }
+});
+
+// Despiece
+let explode = 0, explodeTarget = 0;
+const explodeInput = document.getElementById('explode');
+explodeInput.oninput = ()=> explodeTarget = +explodeInput.value;
+
+/* =====================================================================
+   7. BUCLE
+   ===================================================================== */
+const clock = new THREE.Clock();
+const off = new THREE.Vector3();
+function frame(now){
+  const dt = Math.min(clock.getDelta(), .05);
+  if (camTween) camTween(now);
+
+  for (const e of ELEMENTOS){
+    e.fade += (e.fadeTarget - e.fade) * Math.min(1, dt*5);
+    if (Math.abs(e.fade - e.fadeTarget) < .002) e.fade = e.fadeTarget;
+    const ghost = e.fade > 0.001;
+    e.gmat.color.lerpColors(e.base, GREY, Math.min(1, e.fade*1.4));
+    e.gmat.opacity = 1 - 0.93*e.fade;
+    e.emat.opacity = 0.16*e.fade;
+    for (const m of e.meshes){ m.material = ghost ? e.gmat : e.mat; m.castShadow = e.fade < .5; }
+  }
+
+  explode += (explodeTarget - explode) * Math.min(1, dt*6);
+  for (const e of ELEMENTOS) if (e.node?.userData.home){
+    off.fromArray(e.sistema.despiece).multiplyScalar(explode*modelSize);
+    e.node.position.copy(e.node.userData.home).add(off);
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+addEventListener('resize', ()=>{
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
