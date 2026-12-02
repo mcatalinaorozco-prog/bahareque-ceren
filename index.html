@@ -335,7 +335,8 @@ const LISTA_DOCS = [DOCUMENTOS.intro, DOCUMENTOS.proceso, DOCUMENTOS.anexos];
 let PROYECTO = null;
 function mezclarContenido(c){
   for (const [k, {elementos, ...v}] of Object.entries(c.sistemas || {})) Object.assign(SISTEMAS_INFO[k] ||= {}, v);
-  for (const [capa, {nombre, sistema, ...v}] of Object.entries(c.elementos || {})){
+  // "nombre" es el nombre corto que se muestra (ej. "Relleno de muros"); la capa de Rhino sigue siendo la clave
+  for (const [capa, {sistema, ...v}] of Object.entries(c.elementos || {})){
     const k = Object.keys(ELEMENTOS_INFO).find(x=> coincide(capa, x)) || capa;
     Object.assign(ELEMENTOS_INFO[k] ||= {}, v);
   }
