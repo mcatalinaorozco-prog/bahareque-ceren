@@ -223,13 +223,13 @@ const ELEMENTOS_INFO = {
   'Apoyos de Cubierta con Tubos de Fierro':           { color:'#8a8a87' },
   // Los refuerzos de vanos acompañan al muro que los contiene durante el despiece
   'Refuerzo Vanos en Mortero de Hormigón y Fierros':  { color:'#6f6d69', sigue: MUROS },
-  'Relleno de Mortero de Barro y Paja para Columnas': { color:'#b98d5f' },
+  'Relleno de Mortero de Barro y Paja para Columnas': { color:'#d8c49b' },   // casi igual a los muros (mismo barro)
   // Cada muro (objeto completo en Rhino) se separa hacia afuera según su eje
   [MUROS]:                                            { color:'#dcc9a0', radial:0.34 },
   'Cenefa de Madera Tratada':                         { color:'#946036' },
   'Vigas de Madera Maciza':                           { color:'#6b4426' },
   'Correas de Madera Maciza':                         { color:'#7a4e2a' },
-  'Tejas de Micro-concreto':                          { color:'#b4583a', aristas:false },
+  'Tejas de Micro-concreto':                          { color:'#a3a09a', aristas:false },   // microcemento gris
   'Corona de Cerramiento en Madera Maciza':           { color:'#8a6a4a' },
   'Anclajes de Muro Techo con Fierro 3/8"':           { color:'#3d3d3d', aristas:false },
   'Alambres de Fijación de Tejas':                    { color:'#4a4a4a', aristas:false },
@@ -248,7 +248,7 @@ const MATERIALES = [
   { id:'hormigon', corto:'Hormigón',     nombre:'Hormigón y mortero de cemento', foto:'', textura:'hormigon', color:'#8f8a82',
     elementos:['Zapata Combinada Encadenada en Concreto Ciclópeo', 'Sobrecimiento en Bloques de Hormigón Hueco',
                'Revestimiento de Arena y Cemento', 'Refuerzo Vanos en Mortero de Hormigón y Fierros', 'Tejas de Micro-concreto'] },
-  { id:'fierro',   corto:'Fierro',       nombre:'Fierro y acero',                foto:'', textura:'fierro',
+  { id:'hierro',   corto:'Hierro',       nombre:'Hierro y acero',                foto:'', textura:'hierro',
     elementos:['Apoyos de Cubierta con Tubos de Fierro', 'Refuerzo Vanos en Mortero de Hormigón y Fierros',
                'Anclajes de Muro Techo con Fierro 3/8"', 'Alambres de Fijación de Tejas'] },
   { id:'piedra',   corto:'Piedra',       nombre:'Piedra',                        foto:'', textura:'piedra',
@@ -256,6 +256,8 @@ const MATERIALES = [
 ];
 // Coincidencia por nombre de capa (tolera que en Rhino se agregue algo al final, ej. ' 1/4"')
 const coincide = (capa, clave) => capa === clave || capa.startsWith(clave) || clave.startsWith(capa);
+// Nombre que se muestra en la web: "Fierro" se lee como "Hierro"
+const nombreVisible = capa => capa.replace(/Fierro/g, 'Hierro').replace(/fierro/g, 'hierro');
 const buscarInfo = capa => ELEMENTOS_INFO[Object.keys(ELEMENTOS_INFO).find(k=> coincide(capa, k))] || {};
 const PENDIENTE = 'Contenido pendiente.';
 const nombreSistema = k => SISTEMAS_INFO[k]?.nombre ||
@@ -325,7 +327,7 @@ function crearElemento(node){
   // El cargador "limpia" los nombres (espacios → _), así que se usa la ruta original de la capa
   const capa = ex.layer ? ex.layer.split('::').pop() : node.name;
   const info = buscarInfo(capa);
-  const e = { capa, nombre:capa, color:rhinoColor, lead:'', funcion:'', materiales:[], imagenes:[],
+  const e = { capa, nombre:nombreVisible(capa), color:rhinoColor, lead:'', funcion:'', materiales:[], imagenes:[],
               ...info, sistema:s, node, meshes:[], lines:[], fade:0, fadeTarget:0 };
   e.base = new THREE.Color(e.color);
   e.mat  = new THREE.MeshLambertMaterial({color:e.base, side:THREE.DoubleSide,
@@ -499,7 +501,7 @@ const TEXTURAS = {
   cana:    'linear-gradient(0deg,transparent 46%,rgba(90,70,20,.35) 46% 52%,transparent 52%),repeating-linear-gradient(90deg,rgba(80,60,20,.25) 0 2px,transparent 2px 10px)',
   madera:  'repeating-radial-gradient(ellipse 140% 60% at 15% 115%,rgba(50,20,8,.28) 0 2px,transparent 2px 6px)',
   hormigon:'radial-gradient(rgba(0,0,0,.2) 1px,transparent 1.6px) 0 0/6px 6px,radial-gradient(rgba(255,255,255,.3) 1px,transparent 1.6px) 3px 2px/7px 7px',
-  fierro:  'linear-gradient(135deg,rgba(255,255,255,.55),transparent 38%,rgba(0,0,0,.28) 68%,rgba(255,255,255,.25))',
+  hierro:  'linear-gradient(135deg,rgba(255,255,255,.55),transparent 38%,rgba(0,0,0,.28) 68%,rgba(255,255,255,.25))',
   piedra:  'radial-gradient(circle at 28% 32%,rgba(255,255,255,.2) 0 17%,rgba(0,0,0,.25) 18% 20%,transparent 21%),radial-gradient(circle at 70% 58%,rgba(255,255,255,.16) 0 19%,rgba(0,0,0,.25) 20% 22%,transparent 23%),radial-gradient(circle at 34% 78%,rgba(255,255,255,.12) 0 14%,rgba(0,0,0,.22) 15% 17%,transparent 18%)',
 };
 const BRILLO = 'radial-gradient(circle at 32% 28%,rgba(255,255,255,.35),transparent 55%)';
