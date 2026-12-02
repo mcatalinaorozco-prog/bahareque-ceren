@@ -227,9 +227,9 @@ const ELEMENTOS_INFO = {
   // Los refuerzos de vanos acompañan al muro que los contiene durante el despiece
   'Refuerzo Vanos en Mortero de Hormigón y Hierros':  { color:'#6f6d69', sigue: MUROS },
   // Columnas de tierra (esquinas): se separan en diagonal, siguiendo a los dos muros que reciben
-  'Relleno de Mortero de Barro y Paja para Columnas': { color:'#d4b080', radial:0.34, esquina:true },   // mismo barro que los muros
+  'Relleno de Mortero de Barro y Paja para Columnas': { color:'#d9b98b', radial:0.34, esquina:true },   // mismo barro que los muros
   // Cada muro (objeto completo en Rhino) se separa hacia afuera según su eje
-  [MUROS]:                                            { color:'#d8b585', radial:0.34 },
+  [MUROS]:                                            { color:'#ddbd90', radial:0.34 },
   'Cenefa de Madera Tratada':                         { color:'#93633d' },
   'Vigas de Madera Maciza':                           { color:'#a0703f' },
   'Correas de Madera Maciza':                         { color:'#b0804d' },
@@ -260,7 +260,9 @@ const MATERIALES = [
     elementos:['Piso Empedrado', 'Zapata Combinada Encadenada en Concreto Ciclópeo'] },
 ];
 // Coincidencia por nombre de capa (tolera que en Rhino se agregue algo al final, ej. ' 1/4"')
-const coincide = (capa, clave) => capa === clave || capa.startsWith(clave) || clave.startsWith(capa);
+// (Fierro y Hierro cuentan como lo mismo, por si el modelo trae el nombre antiguo)
+const coincide = (capa, clave) => { capa = nombreVisible(capa); clave = nombreVisible(clave);
+  return capa === clave || capa.startsWith(clave) || clave.startsWith(capa); };
 // Nombre que se muestra en la web: "Fierro" se lee como "Hierro"
 const nombreVisible = capa => capa.replace(/Fierro/g, 'Hierro').replace(/fierro/g, 'hierro');
 const buscarInfo = capa => ELEMENTOS_INFO[Object.keys(ELEMENTOS_INFO).find(k=> coincide(capa, k))] || {};
@@ -344,7 +346,9 @@ function crearElemento(node){
   return e;
 }
 
-new GLTFLoader().load('modelo/bahareque.glb', gltf=>{
+// Cambiar este número cada vez que se exporte el modelo: obliga al navegador a descargar la versión nueva
+const VERSION_MODELO = '2026-12-02c';
+new GLTFLoader().load('modelo/bahareque.glb?v=' + VERSION_MODELO, gltf=>{
   gltf.scene.updateMatrixWorld(true);
   const root = gltf.scene.getObjectByName('Modelo') || gltf.scene;
 
