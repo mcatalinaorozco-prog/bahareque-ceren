@@ -24,7 +24,7 @@
   #beta{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
     background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-weight:600;pointer-events:none;z-index:5}
   header .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  header h1{font-weight:900;font-size:50px;line-height:.95;letter-spacing:-.01em;margin:8px 0 12px;text-transform:uppercase}
+  header h1{font-weight:900;font-size:50px;line-height:1.1;letter-spacing:-.01em;margin:6px 0 12px;text-transform:uppercase}   /* 1.1: la tilde de CERÉN no toca la línea de arriba */
   header p{font-size:13px;color:var(--muted);margin:0;line-height:1.45;max-width:300px}
 
   /* Universidad: logo y datos del curso, arriba a la derecha */
@@ -36,7 +36,7 @@
 
   /* Índice: sistemas y elementos */
   #side{position:fixed;left:20px;top:240px;width:270px;max-height:calc(100vh - 240px - 200px);overflow:auto;padding-right:4px}
-  #side h4,#mats h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px 10px}
+  #side h4,#mats h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px 10px}
   nav#systems{display:flex;flex-direction:column;gap:2px}
 
   /* Materiales básicos: círculos con foto */
@@ -159,7 +159,8 @@
   /* ---------- Celular: panel inferior deslizable ---------- */
   @media (max-width: 820px){
     header{left:16px;top:16px;transition:opacity .4s} header p{display:none}
-    header h1{font-size:34px;line-height:1;margin:8px 0 10px}
+    header h1{font-size:34px;line-height:1.1;margin:6px 0 10px}
+    header .kicker{font-size:9.5px;letter-spacing:.12em}
     #unal{top:18px;right:14px} #unal .txt{display:none} #unal svg{width:52px}
     body.has-sel #unal{opacity:0}
     body.has-sel header{opacity:0}
@@ -206,7 +207,7 @@
 <div id="loading"><div>Cargando modelo…<div class="bar"><i id="loadbar"></i></div></div></div>
 
 <header id="hdr">
-  <div class="kicker">Arquitectura en tierra</div>
+  <div class="kicker">Entrega final – Aprender construyendo</div>
   <h1>Bahareque<br>Cerén</h1>
   <p>Explora el sistema constructivo. Haz clic en un elemento del modelo o en la lista para ver cómo funciona.</p>
 </header>
@@ -314,15 +315,20 @@ const ELEMENTOS_INFO = {
    maqueta: cómo se representó el material en la maqueta real (texto); maquetaImagenes:[{src,cap}] fotos de la maqueta */
 const MATERIALES = [
   { id:'barro',    corto:'Barro y paja', nombre:'Barro y paja',                 foto:'', textura:'barro',
+    maqueta:'En la maqueta (escala 1:10) el barro se representó con tierra.',
     elementos:['Relleno de Mortero de Barro y Paja para Muros', 'Relleno de Mortero de Barro y Paja para Columnas'] },
   { id:'cana',     corto:'Caña',         nombre:'Caña',                          foto:'', textura:'cana',
+    maqueta:'Las varas de caña se representaron con palos redondos de balso de 3 mm.</p><p>Los nudos y amarres de las varas se hicieron con hilo de cáñamo. No aparecen en el modelo 3D, pero son una parte importante del sistema: son los que mantienen unida la trama.',
     elementos:['Varas Verticales de Caña', 'Varas Horizontales de Caña', 'Arriostres de Caña'] },
   { id:'madera',   corto:'Madera',       nombre:'Madera',                        foto:'', textura:'madera',
+    maqueta:'Las piezas de madera se representaron con láminas de balso.',
     elementos:['Vigas de Madera Maciza', 'Correas de Madera Maciza', 'Cenefa de Madera Tratada', 'Corona de Cerramiento en Madera Maciza'] },
   { id:'hormigon', corto:'Hormigón',     nombre:'Hormigón y mortero de cemento', foto:'', textura:'hormigon', color:'#8f8a82',
+    maqueta:'Las piezas de hormigón se hicieron con impresión 3D.',
     elementos:['Zapata Combinada Encadenada en Concreto Ciclópeo', 'Sobrecimiento en Bloques de Hormigón Hueco',
                'Revestimiento de Arena y Cemento', 'Refuerzo Vanos en Mortero de Hormigón y Hierros', 'Tejas de Micro-concreto'] },
   { id:'hierro',   corto:'Hierro',       nombre:'Hierro y acero',                foto:'', textura:'hierro',
+    maqueta:'Los elementos de hierro se representaron con alambre.',
     elementos:['Apoyos de Cubierta con Tubos de Hierro', 'Refuerzo Vanos en Mortero de Hormigón y Hierros',
                'Anclajes de Muro Techo con Hierro 3/8"', 'Alambres de Fijación de Tejas'] },
   { id:'piedra',   corto:'Piedra',       nombre:'Piedra',                        foto:'', textura:'piedra',
@@ -340,7 +346,8 @@ const DOCUMENTOS = {
     ] },
   // Introducción y créditos: textos de contenido.json (introduccion y proyecto)
   intro: { tipo:'doc', id:'intro', nombre:'Introducción', lead:'', texto:'', datos:[], imagenes:[], fuentes:[] },
-  proceso: { tipo:'doc', id:'proceso', nombre:'Proceso', lead:'',
+  proceso: { tipo:'doc', id:'proceso', nombre:'Proceso',
+    lead:'El proceso constructivo, paso a paso, en la maqueta a escala 1:10.',
     imagenes:[ /* {src:'proceso/01.webp', cap:'…'} */ ] },
 };
 const LISTA_DOCS = [DOCUMENTOS.intro, DOCUMENTOS.proceso, DOCUMENTOS.anexos];
