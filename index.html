@@ -8,7 +8,7 @@
 <title>Bahareque Cerén — Sistema constructivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#ece6dc; --paper:#f7f3ec; --ink:#2a251f; --muted:#7a7066; --line:#d6cdbf;
@@ -24,12 +24,11 @@
   #beta{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
     background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-weight:600;pointer-events:none;z-index:5}
   header .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  header h1{font-weight:600;font-size:29px;line-height:1.1;letter-spacing:.01em;margin:6px 0 6px;text-transform:uppercase}
-  header h1 br.m{display:none}
+  header h1{font-weight:900;font-size:34px;line-height:1;letter-spacing:-.005em;margin:8px 0 10px;text-transform:uppercase}
   header p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
 
   /* Índice: sistemas y elementos */
-  #side{position:fixed;left:20px;top:175px;width:270px;max-height:calc(100vh - 175px - 200px);overflow:auto;padding-right:4px}
+  #side{position:fixed;left:20px;top:206px;width:270px;max-height:calc(100vh - 206px - 200px);overflow:auto;padding-right:4px}
   #side h4,#mats h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px 10px}
   nav#systems{display:flex;flex-direction:column;gap:2px}
 
@@ -92,8 +91,8 @@
   #panel .crumb.static{cursor:default;text-decoration:none}
   #panel h2{font-weight:600;font-size:21px;letter-spacing:.01em;margin:6px 0 0;line-height:1.25;text-transform:uppercase}
 
-  /* Botones de documentación (arriba a la derecha) */
-  #docs{position:fixed;top:18px;right:24px;display:flex;gap:8px;z-index:6;transition:opacity .3s}
+  /* Botones de documentación (abajo a la derecha, alineados con los controles de vista) */
+  #docs{position:fixed;bottom:24px;right:28px;display:flex;gap:10px;z-index:6;transition:opacity .3s}
   #docs .btn{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px}
   #docs .btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   /* Anexos */
@@ -159,8 +158,7 @@
     #controls .btn{padding:8px 11px;font-size:12px;white-space:nowrap}
     #controls .slider{padding:5px 11px;font-size:12px} #controls .slider input{width:52px}
     #beta{left:auto;right:12px;transform:none;top:16px;font-size:10px}
-    header h1 br.m{display:inline}
-    #docs{top:112px;left:16px;right:auto;gap:6px}
+    #docs{top:112px;bottom:auto;left:16px;right:auto;gap:6px}
     #docs .btn{padding:7px 11px;font-size:10.5px}
     body.has-sel #docs{opacity:0;pointer-events:none}
 
@@ -190,7 +188,7 @@
 
 <header id="hdr">
   <div class="kicker">Arquitectura en tierra</div>
-  <h1>Bahareque<br class="m"> Cerén</h1>
+  <h1>Bahareque<br>Cerén</h1>
   <p>Explora el sistema constructivo. Haz clic en un elemento del modelo o en la lista para ver cómo funciona.</p>
 </header>
 
@@ -207,8 +205,8 @@
 </div>
 
 <nav id="docs">
-  <button class="btn" data-doc="anexos">Anexos</button>
   <button class="btn" data-doc="proceso">Proceso</button>
+  <button class="btn" data-doc="anexos">Anexos</button>
 </nav>
 
 <div id="lightbox" aria-hidden="true">
@@ -287,7 +285,8 @@ const ELEMENTOS_INFO = {
 
 /* Materiales básicos: agrupan elementos de distintos sistemas hechos con el mismo material.
    foto: ruta de la imagen del círculo (ej. 'img/materiales/barro.webp'). Mientras falte se ve una textura de color.
-   Campos de contenido: lead, descripcion, propiedades:[[a,b]], imagenes:[{src,cap}] */
+   Campos de contenido: lead, descripcion, propiedades:[[a,b]], imagenes:[{src,cap}]
+   maqueta: cómo se representó el material en la maqueta real (texto); maquetaImagenes:[{src,cap}] fotos de la maqueta */
 const MATERIALES = [
   { id:'barro',    corto:'Barro y paja', nombre:'Barro y paja',                 foto:'', textura:'barro',
     elementos:['Relleno de Mortero de Barro y Paja para Muros', 'Relleno de Mortero de Barro y Paja para Columnas'] },
@@ -317,7 +316,7 @@ const DOCUMENTOS = {
   proceso: { tipo:'doc', id:'proceso', nombre:'Proceso', lead:'',
     imagenes:[ /* {src:'proceso/01.webp', cap:'…'} */ ] },
 };
-const LISTA_DOCS = [DOCUMENTOS.anexos, DOCUMENTOS.proceso];
+const LISTA_DOCS = [DOCUMENTOS.proceso, DOCUMENTOS.anexos];
 
 // Coincidencia por nombre de capa (tolera que en Rhino se agregue algo al final, ej. ' 1/4"')
 // (Fierro y Hierro cuentan como lo mismo, por si el modelo trae el nombre antiguo)
@@ -339,6 +338,63 @@ const SISTEMAS = [], ELEMENTOS = [], POR_CAPA = {};
 const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(innerWidth, innerHeight);
+
+/* Contorno grueso que sigue al modelo al moverse: se dibuja donde la profundidad salta
+   (borde de cada pieza contra el fondo o contra lo que tiene detrás). Las aristas internas
+   (pliegues sin salto de profundidad) quedan con la línea fina. */
+const CONTORNO = { grosor: 1.35, umbral: 0.012, opacidad: 0.9 };
+const pr0 = renderer.getPixelRatio();
+const rtEscena = new THREE.WebGLRenderTarget(innerWidth*pr0, innerHeight*pr0, { type: THREE.HalfFloatType, samples: 4 });
+rtEscena.depthTexture = new THREE.DepthTexture(innerWidth*pr0, innerHeight*pr0);
+const postMat = new THREE.ShaderMaterial({
+  uniforms: {
+    tColor: { value: rtEscena.texture }, tDepth: { value: rtEscena.depthTexture },
+    near: { value: 0.1 }, far: { value: 100 },
+    paso: { value: new THREE.Vector2(1/(innerWidth*pr0), 1/(innerHeight*pr0)) },
+    grosor: { value: CONTORNO.grosor*pr0 }, umbral: { value: CONTORNO.umbral }, opacidad: { value: CONTORNO.opacidad },
+    tinta: { value: new THREE.Color('#2a221b') },
+  },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+  fragmentShader: `
+    #include <packing>
+    uniform sampler2D tColor, tDepth; uniform float near, far, grosor, umbral, opacidad; uniform vec2 paso; uniform vec3 tinta;
+    varying vec2 vUv;
+    float prof(vec2 uv){ return -perspectiveDepthToViewZ(texture2D(tDepth, uv).x, near, far); }
+    void main(){
+      vec4 c = texture2D(tColor, vUv);
+      float z = prof(vUv), d = 0.0;
+      for (int i = 0; i < 8; i++){
+        float a = float(i) * 0.785398;
+        float zi = prof(vUv + vec2(cos(a), sin(a)) * paso * grosor);
+        d = max(d, zi - z);          // solo el lado más cercano dibuja: el contorno queda sobre la pieza
+      }
+      float borde = smoothstep(umbral, umbral*2.5, d / z) * opacidad;
+      vec3 col = mix(c.rgb, tinta, borde);
+      #ifdef TONE_MAPPING
+        // el fondo (sin geometría) no pasa por el mapeo de tonos, para conservar el color del papel
+        if (texture2D(tDepth, vUv).x < 0.99999) col = toneMapping(col);
+      #endif
+      gl_FragColor = vec4(col, 1.0);
+      #include <colorspace_fragment>
+    }`,
+  depthTest: false, depthWrite: false,
+});
+const postEscena = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+postEscena.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+function ajustarContorno(){
+  const pr = renderer.getPixelRatio(), w = innerWidth*pr, h = innerHeight*pr;
+  rtEscena.setSize(w, h);
+  postMat.uniforms.paso.value.set(1/w, 1/h);
+  postMat.uniforms.grosor.value = CONTORNO.grosor*pr;
+}
+function dibujar(){
+  if (window.__visor.sinContorno){ renderer.render(scene, camera); return; }   // diagnóstico
+  postMat.uniforms.near.value = camera.near; postMat.uniforms.far.value = camera.far;
+  renderer.setRenderTarget(rtEscena);
+  renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postEscena, postCam);
+}
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
 document.getElementById('stage').appendChild(renderer.domElement);
@@ -380,7 +436,7 @@ const world = new THREE.Group();
 scene.add(world);
 
 // Líneas de contorno (aristas a más de 30°)
-const TINTA = '#2e261f', LINEA_ANCHO = 1.25, LINEA_OP = 0.78;
+const TINTA = '#2e261f', LINEA_ANCHO = 0.8, LINEA_OP = 0.62;   // líneas internas (finas); el contorno grueso lo dibuja el pase de contorno
 function lineas(pos, mat){
   const ln = new LineSegments2(new LineSegmentsGeometry().setPositions(pos), mat);
   ln.raycast = ()=>{};
@@ -602,6 +658,7 @@ function construirMateriales(){
     m.color = m.color || m.elementos[0]?.color || '#a89c8c';
     for (const e of m.elementos) (e.mats ||= []).push(m);
     m.lead ||= ''; m.descripcion ||= ''; m.propiedades ||= []; m.imagenes ||= [];
+    m.maqueta ||= ''; m.maquetaImagenes ||= [];
     const b = document.createElement('button'); b.className = 'mat-btn';
     b.innerHTML = `<span class="disc" style='background:${fondoMaterial(m)}'></span><span>${m.corto}</span>`;
     b.onclick = ()=> (sel && sel.obj===m) ? reset() : seleccionar(m);
@@ -651,11 +708,11 @@ function llenarPanel(){
         <p class="meta">${[a.autor, a.detalle, a.paginas+' págs.', a.peso].filter(Boolean).join(' · ')}</p>
         <div class="acts"><a class="btn" href="${a.src}" target="_blank" rel="noopener">Abrir</a><a class="btn" href="${a.src}" download>Descargar</a></div>
       </div></div>`).join('')}
-      <div class="navrow"><span></span><button class="btn" data-doc="${otro.id}">${otro.nombre} →</button></div>`
+      <div class="navrow"><button class="btn" data-doc="${otro.id}">← ${otro.nombre}</button><span></span></div>`
     : `
       <p class="lead">${pendiente(d.lead)}</p>
       ${galeria(d.imagenes)}
-      <div class="navrow"><button class="btn" data-doc="${otro.id}">← ${otro.nombre}</button><span></span></div>`;
+      <div class="navrow"><span></span><button class="btn" data-doc="${otro.id}">${otro.nombre} →</button></div>`;
   } else if (sel.tipo==='mat'){
     const m = sel.obj;
     pCrumb.textContent = 'Material básico'; pCrumb.classList.add('static'); pCrumb.onclick = null;
@@ -669,7 +726,10 @@ function llenarPanel(){
       <h3>Dónde se usa</h3>
       ${porSistema.map(([s,l])=>`<p class="sub">${s.nombre}</p>
         <div class="chips">${l.map(e=>`<button data-el="${ELEMENTOS.indexOf(e)}"><i style="background:${e.color}"></i>${e.nombre}</button>`).join('')}</div>`).join('')}
-      <h3>Características</h3><p>${pendiente(m.descripcion)}</p>
+      <h3>¿En maqueta?</h3>
+      <p>${m.maqueta || '<span style="color:var(--muted)">Por definir: cómo se representó este material en la maqueta real.</span>'}</p>
+      ${m.maquetaImagenes.length ? galeria(m.maquetaImagenes) : ''}
+      ${m.descripcion ? `<h3>Características</h3><p>${m.descripcion}</p>` : ''}
       ${m.propiedades.length ? `<ul>${m.propiedades.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>` : ''}
       <h3>Imágenes</h3>${galeria(m.imagenes)}
       <div class="navrow">
@@ -1000,7 +1060,7 @@ function frame(now){
     const d = camera.position.distanceTo(controls.target);
     scene.fog.near = Math.max(0, d - modelRadius*0.6);
     scene.fog.far  = d + modelRadius*4.5;
-    renderer.render(scene, camera);
+    dibujar();
     needsRender = false;
   }
   requestAnimationFrame(frame);
@@ -1011,6 +1071,7 @@ addEventListener('resize', ()=>{
   camera.aspect = innerWidth/innerHeight;
   const o = desplazamientoVista(); vo.x = o.x; vo.y = o.y; aplicarVO();
   renderer.setSize(innerWidth, innerHeight);
+  ajustarContorno();
   for (const e of ELEMENTOS) e.emat.resolution.set(innerWidth, innerHeight);
   if (sel && esMovil()) aplicarSheet(sheet);
   invalidate();

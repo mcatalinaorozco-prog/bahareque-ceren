@@ -1,0 +1,1391 @@
+{
+  "_nota": "Generado por 07_web_listo/herramientas/construir_contenido.py a partir de 01_info y 03_sistemas. No editar a mano: editar los .txt y volver a ejecutar.",
+  "proyecto": {
+    "universidad": "Universidad Nacional de Colombia",
+    "escuela": "Escuela de Arquitectura y Urbanismo",
+    "semestre": "2026-II",
+    "asignatura": "Arquitectura en Tierra",
+    "docente": "Jenny Astrid Vargas Sánchez",
+    "asistente": "Nicolas Cortes Casas",
+    "entrega": "Bahareque Cerén – Entrega final",
+    "estudiantes": [
+      "Nicolás Esteban Leon Murillo",
+      "Maria Paula Moncada Pardo",
+      "Maria Catalina Orozco Espitia",
+      "Juan David Villabón Rodríguez"
+    ],
+    "logo": "01_info/01 Asignatura/Logo.svg"
+  },
+  "introduccion": {
+    "titulo": "Bahareque Cerén",
+    "lead": "Técnica de construcción con tierra y caña pensada para zonas sísmicas, que recupera la manera de construir de los antiguos habitantes de Joya de Cerén, en El Salvador.",
+    "proceso": [],
+    "modelo": [],
+    "imagenes": [
+      {
+        "src": "img/introduccion/INT-01_Axo_TecnicaAncestralJoyaDeCeren.webp",
+        "cap": "La técnica de los antiguos: plataforma, columnas de barro, paneles de varas y techo de guano en Joya de Cerén."
+      },
+      {
+        "src": "img/introduccion/INT-03_Elevacion_ViviendaSemilla.webp",
+        "cap": "Elevación lateral de la vivienda «semilla», con su techo a una agua y el corredor."
+      },
+      {
+        "src": "img/introduccion/INT-02_Corte_ViviendaSemilla.webp",
+        "cap": "Corte de la vivienda: cimiento, trama de varas, piso empedrado y cubierta."
+      }
+    ],
+    "fuentes": [
+      "Carazas Aedo (2014), Bahareque Cerén, pp. 15, 20–24.",
+      "Carazas Aedo y Rivero Olmos (2002), Guía de construcción parasísmica, Anexo y Anexos 1 y 4."
+    ],
+    "texto": "Joya de Cerén fue una aldea maya que la ceniza del volcán Caldera sepultó hacia el año 600 d. C. Sus casas, hechas de tierra y varas sobre plataformas, se conservaron casi intactas y muestran una técnica sencilla e ingeniosa pensada para resistir sismos.</p><p>En 1995 el arquitecto Wilfredo Carazas Aedo visitó el sitio y se propuso adaptar esa técnica a materiales actuales. Los primeros ensayos se hicieron en CRATerre, en Francia, en 1998. En 2001, tras el terremoto de El Salvador, se construyó con MISEREOR y FUNDASAL el primer prototipo: «la semilla», un módulo de 10,24 m² que puede crecer por etapas.</p><p>La propuesta no usa madera en muros ni columnas, lo que evita la tala, y se construye con herramientas simples. Sus varas de caña amarradas y rellenas de barro funcionan como una canasta de tierra armada que disipa la energía del sismo.",
+    "datos": [
+      [
+        "Origen",
+        "Joya de Cerén, El Salvador (aldea maya, c. 600 d. C.)"
+      ],
+      [
+        "Autor de la propuesta",
+        "Arq. Wilfredo Carazas Aedo"
+      ],
+      [
+        "Primer prototipo",
+        "«La semilla», 2001, con MISEREOR y FUNDASAL"
+      ],
+      [
+        "Módulo base",
+        "10,24 m² habitables"
+      ],
+      [
+        "Ensayo sísmico (2009)",
+        "coeficiente 0,59 frente al mínimo exigido de 0,3"
+      ],
+      [
+        "Réplicas",
+        "El Salvador, Honduras, Guatemala y México"
+      ]
+    ]
+  },
+  "sistemas": {
+    "01 CIMENTACIÓN": {
+      "nombre": "Cimentación",
+      "lead": "Lleva el peso de la casa al terreno y la separa de la humedad del suelo. Combina un cimiento corrido de concreto ciclópeo con un sobrecimiento de bloques huecos, donde se anclan las varas de caña.",
+      "proceso": [
+        "Trazar la planta en el terreno con estacas y cuerdas; escuadrar con el método 3-4-5 y comprobar que las dos diagonales midan lo mismo.",
+        "Excavar la zanja y vaciar el cimiento de concreto ciclópeo.",
+        "Parar las columnas de varas a plomo en las esquinas y asegurarlas con contravientos provisionales.",
+        "Colocar los bloques huecos del sobrecimiento sobre el cimiento.",
+        "Meter las varas verticales de los muros en los huecos de los bloques y rellenarlos."
+      ],
+      "modelo": [
+        [
+          "Planta del cimiento",
+          "3,27 × 3,27 m"
+        ],
+        [
+          "Piezas",
+          "1 cimiento continuo y 26 bloques de sobrecimiento"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cimentacion/CIM-01_Planta_CimentacionSobrecimiento.webp",
+          "cap": "Planta de cimentación y sobrecimiento de un módulo de 4 × 4 m: posición de los bloques huecos."
+        },
+        {
+          "src": "img/cimentacion/CIM-02_Corte_CimientoSobrecimiento.webp",
+          "cap": "Corte del arranque del muro: cimiento de piedra, sobrecimiento y piso empedrado."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, pp. 12–13 y Anexo 2.",
+        "Carazas 2014, p. 23."
+      ],
+      "descripcion": "El cimiento de concreto ciclópeo (concreto con piedra grande) recorre todo el perímetro como una sola pieza, «encadenada». Así, si el suelo se mueve, la casa se mueve entera y las esquinas no se separan. En cada esquina el cimiento se ensancha en una zapata que recibe la columna.</p><p>Sobre el cimiento va el sobrecimiento de bloques huecos de concreto. Este levanta el arranque del muro unos 20 cm sobre el terreno, para que ni la lluvia ni la humedad del suelo lleguen al barro. Los huecos de los bloques sirven también de guía y anclaje para las varas verticales: las varas se meten en ellos y se fijan rellenándolos con concreto.",
+      "elementos": [
+        "Zapata Combinada Encadenada en Concreto Ciclópeo",
+        "Sobrecimiento en Bloques de Hormigón Hueco"
+      ]
+    },
+    "02 SUELO": {
+      "nombre": "Suelo",
+      "lead": "Piso del interior y del corredor: una base de piedra (empedrado) con un acabado de mortero de arena y cemento.",
+      "proceso": [
+        "Nivelar y compactar el terreno dentro del sobrecimiento.",
+        "Colocar el empedrado, con las piedras bien asentadas.",
+        "Extender el revestimiento de arena y cemento y dar el acabado."
+      ],
+      "modelo": [
+        [
+          "Superficie",
+          "3,96 × 3,27 m (interior y corredor)"
+        ],
+        [
+          "Espesor total",
+          "10 cm (7 cm de empedrado y 3 cm de revestimiento)"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/suelo/SUE-01_Corte_PisoEmpedrado.webp",
+          "cap": "Corte del piso: empedrado revestido con arena y cemento."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 13 y Anexo 4."
+      ],
+      "descripcion": "El empedrado forma, sobre el terreno compactado, una base firme que reparte las cargas y ayuda a cortar la humedad que sube del suelo. Encima, el revestimiento de arena y cemento deja una superficie lisa y resistente al uso, fácil de limpiar.</p><p>El piso interior debe quedar más alto que el terreno exterior, y el terreno alrededor de la casa debe tener una pendiente leve (2 %) hacia afuera. Así el agua no entra a la vivienda ni se acumula al pie de los muros de barro.",
+      "elementos": [
+        "Piso Empedrado",
+        "Revestimiento de Arena y Cemento"
+      ]
+    },
+    "03 ESTRUCTURA": {
+      "nombre": "Estructura",
+      "lead": "Es el esqueleto de la casa: una trama de varas de caña amarradas entre sí que forma columnas en las esquinas y una malla en los muros. Trabaja como una canasta que se mueve unida ante el sismo.",
+      "proceso": [
+        "Parar las columnas de las esquinas a plomo y asegurarlas con contravientos provisionales.",
+        "Fijar las varas verticales de los muros en los huecos del sobrecimiento.",
+        "Fijar los arriostres, antes de colocar las varas horizontales.",
+        "Amarrar las varas horizontales: primero todas en una dirección, de izquierda a derecha, y luego las de la otra dirección.",
+        "Al llegar a 50 cm de altura, empezar a rellenar con barro y seguir subiendo por tramos (ver Cerramiento)."
+      ],
+      "modelo": [
+        [
+          "Varas verticales",
+          "56"
+        ],
+        [
+          "Varas horizontales",
+          "294"
+        ],
+        [
+          "Arriostres",
+          "20"
+        ],
+        [
+          "Apoyos de cubierta",
+          "2 tubos sobre 2 bases"
+        ],
+        [
+          "Refuerzos de vanos",
+          "2"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/estructura/EST-01_Planta_InstalacionVaras.webp",
+          "cap": "Planta de instalación de varas de un módulo de 10,24 m², con cada vara clasificada según su largo."
+        },
+        {
+          "src": "img/estructura/EST-04_Alzado_CorteDespuesDelNudo.webp",
+          "cap": "Las varas de caña se cortan siempre después de un nudo."
+        },
+        {
+          "src": "img/estructura/EST-05_Axo_AmarreVaras.webp",
+          "cap": "Amarre de un cruce de varas con alambre galvanizado o fibra vegetal tratada."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 11 y Anexos 3, 6, 7 y 8.",
+        "Carazas 2014, pp. 21–24."
+      ],
+      "descripcion": "Las varas verticales, colocadas en pares, forman las columnas de las esquinas y los parantes de los muros. A ellas se amarran las varas horizontales por ambas caras, cada 6 a 8 cm. Los arriostres en diagonal rigidizan los muros para que no se deformen. Todos los cruces se atan con alambre galvanizado o fibra vegetal tratada.</p><p>Una vez rellena de barro, esta canasta de «tierra armada» hace que muros y columnas trabajen como una sola pieza: flexible, capaz de disipar la energía del sismo. En las pruebas de la Universidad de El Salvador (2009), un módulo resistió una carga lateral de 3,82 toneladas con una deformación máxima de 8,12 mm. Su coeficiente sísmico fue de 0,59, casi el doble del mínimo exigido (0,3).</p><p>Completan la estructura los refuerzos de concreto sobre los vanos y los tubos de hierro que sostienen el techo del corredor.",
+      "elementos": [
+        "Varas Verticales de Caña",
+        "Varas Horizontales de Caña",
+        "Arriostres de Caña",
+        "Apoyos de Cubierta con Tubos de Hierro",
+        "Refuerzo Vanos en Mortero de Hormigón y Hierros"
+      ],
+      "notas": {
+        "titulo": "La caña",
+        "items": [
+          [
+            "Diámetro",
+            "aproximadamente 2,5 cm"
+          ],
+          [
+            "Corte",
+            "en época seca, con la caña adulta, de 30 a 40 cm sobre el suelo y siempre después de un nudo"
+          ],
+          [
+            "Curado",
+            "de 4 a 8 días de pie en el campo, con sus ramas y sin tocar el suelo"
+          ],
+          [
+            "Secado",
+            "unos 60 días al aire, bajo techo, hasta menos del 15 % de humedad"
+          ],
+          [
+            "Preservación",
+            "inmersión en solución de sal o cal, o en agua limpia durante un mes, cambiándola cada día"
+          ],
+          [
+            "Amarres",
+            "alambre galvanizado o fibra vegetal tratada"
+          ]
+        ]
+      }
+    },
+    "04 CERRAMIENTO": {
+      "nombre": "Cerramiento",
+      "lead": "Es el relleno de barro y paja que cierra la trama de varas y la convierte en muro macizo, protegido después con un revoque de tierra.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Columnas rellenas",
+          "4"
+        ],
+        [
+          "Muros rellenos",
+          "4, de 15 cm de espesor"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cerramiento/CER-01_Axo_RellenoColumna.webp",
+          "cap": "Con las varas horizontales a 50 cm de altura se rellena primero la columna y luego el muro."
+        },
+        {
+          "src": "img/cerramiento/CER-02_Corte_CapasDelMuro.webp",
+          "cap": "Corte del muro terminado: varas, relleno de tierra, primera capa de repello y afinado."
+        },
+        {
+          "src": "img/cerramiento/CER-04_Pasos_Revestimiento.webp",
+          "cap": "Los cinco pasos del revestimiento: preparación, primera capa, incisiones, afinado y sellado."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, pp. 7–9, 18 y Anexo 7."
+      ],
+      "descripcion": "El mortero de barro y paja se aplica en estado plástico por ambas caras: entra entre las varas, envuelve la caña y queda trabado en la malla. Al secar, la arcilla se contrae y aprieta los demás granos. El muro gana así masa, rigidez y aislamiento, y la caña le sigue dando flexibilidad. La paja limita las fisuras del secado.</p><p>Primero se rellenan las columnas y después los muros, por tramos: cuando las varas horizontales llegan a 50 cm de altura se rellena esa parte y se sigue subiendo. Al final se aplica el revestimiento (revoque) en dos capas, que protege el barro del clima y del uso. Una pared bien revestida responde mejor ante un sismo.",
+      "elementos": [
+        "Relleno de Mortero de Barro y Paja para Columnas",
+        "Relleno de Mortero de Barro y Paja para Muros"
+      ],
+      "notas": {
+        "titulo": "La tierra",
+        "items": [
+          [
+            "Tierra ideal",
+            "a la vez arenosa y arcillosa"
+          ],
+          [
+            "Evitar",
+            "tierras limosas (no resisten el agua al secar) y la capa superficial con materia orgánica"
+          ],
+          [
+            "Prueba del cigarro",
+            "rollo de 3 cm empujado al vacío: si el trozo que cae mide entre 7 y 15 cm, la tierra es buena"
+          ],
+          [
+            "Prueba de la pastilla",
+            "al secar, menos de 1 mm de retracción y difícil de reducir a polvo"
+          ],
+          [
+            "Si es muy arcillosa",
+            "agregar arena y paja para reducir las fisuras"
+          ],
+          [
+            "Agua de amasado",
+            "del 20 al 30 % según la tierra, hasta el estado plástico"
+          ],
+          [
+            "Resistencia seca",
+            "del orden de 3 MPa a compresión"
+          ]
+        ]
+      }
+    },
+    "05 CUBIERTA": {
+      "nombre": "Cubierta",
+      "lead": "Techo ligero a una sola agua, de tejas de microconcreto sobre estructura de madera, que se prolonga para cubrir el corredor y proteger los muros.",
+      "proceso": [
+        "Colocar la corona de cerramiento sobre los muros, abrazando las varas verticales.",
+        "Montar las vigas sobre la corona y, en el corredor, sobre los tubos de hierro.",
+        "Fijar las vigas a los muros con los anclajes de hierro de 3/8\".",
+        "Clavar las correas sobre las vigas, a la distancia que pide el largo de la teja.",
+        "Colocar las tejas desde el alero hacia arriba, traslapadas y atadas con alambre a las correas.",
+        "Cerrar los bordes con la cenefa."
+      ],
+      "modelo": [
+        [
+          "Tipo",
+          "una sola agua, con corredor"
+        ],
+        [
+          "Pendiente",
+          "28 % (unos 16°)"
+        ],
+        [
+          "Altura del muro",
+          "2,09 m en el lado bajo y 2,81 m en el lado alto"
+        ],
+        [
+          "Techo en planta",
+          "4,75 × 3,25 m"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/introduccion/INT-03_Elevacion_ViviendaSemilla.webp",
+          "cap": "Elevación: techo a una sola agua que cubre la vivienda y el corredor."
+        },
+        {
+          "src": "img/cubierta/CUB-01_Axo_TejasCorreasAlambre.webp",
+          "cap": "Tejas de microconcreto atadas con alambre a las correas."
+        },
+        {
+          "src": "img/cubierta/CUB-05_Corte_VigaCollarCorona.webp",
+          "cap": "Detalle de la viga collar (corona de cerramiento) y su unión con el techo."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 17 y Anexo 4.",
+        "Carazas 2014, pp. 23 y 47."
+      ],
+      "descripcion": "En zona sísmica el techo debe ser liviano y repartir su peso de forma pareja sobre los muros: cuanto más pesa, más fuerza le transmite el sismo a la casa. Las vigas de madera se apoyan en la corona de cerramiento, una viga collar que remata los muros y los amarra entre sí. Los anclajes de hierro de 3/8\" unen el techo con los muros para que no se separe ni se levante. Sobre las vigas van las correas, y sobre ellas las tejas, atadas con alambre.</p><p>Estructura y cobertura trabajan juntas como un diafragma que resiste la flexión y el corte. Los aleros, de 50 cm a 1 m, protegen el barro de la lluvia. En la semilla original la estructura del techo era de perfiles de hierro (polín C); en este modelo se resolvió con madera maciza, con la viga collar de madera que usa Carazas en sus viviendas posteriores.",
+      "elementos": [
+        "Vigas de Madera Maciza",
+        "Correas de Madera Maciza",
+        "Tejas de Micro-concreto",
+        "Alambres de Fijación de Tejas",
+        "Anclajes de Muro Techo con Hierro 3/8\"",
+        "Corona de Cerramiento en Madera Maciza",
+        "Cenefa de Madera Tratada"
+      ]
+    }
+  },
+  "elementos": {
+    "Zapata Combinada Encadenada en Concreto Ciclópeo": {
+      "nombre": "Zapata combinada encadenada",
+      "sistema": "01 CIMENTACIÓN",
+      "lead": "Cimiento corrido de concreto ciclópeo que recorre todo el perímetro y se ensancha en las esquinas en zapatas que reciben las columnas.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "1 pieza continua"
+        ],
+        [
+          "Planta",
+          "3,27 × 3,27 m"
+        ],
+        [
+          "Profundidad",
+          "40 cm bajo el nivel del piso"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cimentacion/CIM-02_Corte_CimientoSobrecimiento.webp",
+          "cap": "Corte: cimiento de piedra y concreto bajo el sobrecimiento, con la vara vertical anclada."
+        },
+        {
+          "src": "img/cimentacion/CIM-03_Corte_MedidasCimiento.webp",
+          "cap": "Medidas del cimiento: 25 cm de ancho, 40 cm de profundidad y 19 cm de sobrecimiento."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexos 2 y 4."
+      ],
+      "funcion": "Reparte sobre el terreno el peso de muros y techo, y amarra la base de la casa en un solo anillo. Por eso se llama «encadenada»: ante un sismo, todo el conjunto trabaja unido. Las varas de las columnas de esquina quedan empotradas en el concreto de las zapatas.",
+      "materiales": [
+        [
+          "Material",
+          "Concreto ciclópeo (concreto con piedra grande)"
+        ],
+        [
+          "Cimiento corrido",
+          "25 cm de ancho × 40 cm de alto"
+        ],
+        [
+          "Zapatas de esquina",
+          "40 × 40 × 40 cm"
+        ]
+      ]
+    },
+    "Sobrecimiento en Bloques de Hormigón Hueco": {
+      "nombre": "Sobrecimiento de bloques huecos",
+      "sistema": "01 CIMENTACIÓN",
+      "lead": "Hilada de bloques huecos de concreto sobre el cimiento. Eleva el muro sobre el terreno y sirve de guía para fijar las varas verticales.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "26 bloques"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cimentacion/CIM-01_Planta_CimentacionSobrecimiento.webp",
+          "cap": "Planta del sobrecimiento: ubicación de los bloques huecos en un módulo de 4 × 4 m."
+        },
+        {
+          "src": "img/estructura/EST-03_Axo_VarasVerticalesBloques.webp",
+          "cap": "Las varas verticales se fijan dentro de los huecos de los bloques."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 13 y Anexos 2 y 6."
+      ],
+      "funcion": "Separa el barro del suelo. El muro empieza unos 20 cm por encima del terreno exterior, así no absorbe la humedad ni se moja con la lluvia que salpica. Los huecos de los bloques quedan alineados con las varas verticales: las varas se meten en ellos en pares y los huecos se rellenan con concreto para fijarlas.",
+      "materiales": [
+        [
+          "Material",
+          "Bloques de concreto (hormigón) hueco, rellenos de concreto"
+        ],
+        [
+          "Bloque",
+          "40 × 15 × 20 cm (largo × ancho × alto)"
+        ],
+        [
+          "Altura sobre el terreno",
+          "20 cm como mínimo"
+        ],
+        [
+          "Cantidad (módulo de 4 × 4 m)",
+          "unos 30 bloques"
+        ]
+      ]
+    },
+    "Piso Empedrado": {
+      "nombre": "Piso empedrado",
+      "sistema": "02 SUELO",
+      "lead": "Capa de piedras asentadas sobre el terreno compactado que forma la base del piso.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Superficie",
+          "3,96 × 3,27 m (interior y corredor)"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/suelo/SUE-01_Corte_PisoEmpedrado.webp",
+          "cap": "Corte del piso: capa de piedras bajo el revestimiento."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexo 4."
+      ],
+      "funcion": "Da una base firme y pareja al piso, y la piedra ayuda a que la humedad del terreno no suba hasta la superficie. Es la base que recibe el revestimiento de arena y cemento.",
+      "materiales": [
+        [
+          "Material",
+          "Piedra del lugar sobre terreno compactado"
+        ],
+        [
+          "Espesor",
+          "7 cm"
+        ]
+      ]
+    },
+    "Revestimiento de Arena y Cemento": {
+      "nombre": "Revestimiento de arena y cemento",
+      "sistema": "02 SUELO",
+      "lead": "Capa de mortero de arena y cemento que cubre el empedrado y da la superficie final del piso.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Superficie",
+          "3,96 × 3,27 m (interior y corredor)"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/suelo/SUE-01_Corte_PisoEmpedrado.webp",
+          "cap": "Corte del piso: revestimiento de arena y cemento sobre el empedrado."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexo 4."
+      ],
+      "funcion": "Rellena las juntas entre piedras y deja una superficie lisa, resistente al desgaste y fácil de limpiar. Con un nivel de piso más alto que el del terreno exterior, evita que el agua entre a la casa.",
+      "materiales": [
+        [
+          "Material",
+          "Mortero de arena y cemento"
+        ],
+        [
+          "Espesor",
+          "3 cm"
+        ]
+      ]
+    },
+    "Varas Verticales de Caña": {
+      "nombre": "Varas verticales",
+      "sistema": "03 ESTRUCTURA",
+      "lead": "Varas de caña colocadas en pares que forman las columnas de las esquinas y los parantes de los muros.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "56 varas"
+        ],
+        [
+          "Largo",
+          "hasta 2,68 m, empotradas 40 cm en el cimiento"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/estructura/EST-02_Axo_ColumnaPlomada.webp",
+          "cap": "Las columnas se paran con plomada y se aseguran con contravientos provisionales."
+        },
+        {
+          "src": "img/estructura/EST-03_Axo_VarasVerticalesBloques.webp",
+          "cap": "Las varas de los muros se fijan en pares dentro de los bloques huecos."
+        },
+        {
+          "src": "img/estructura/EST-06_Planta_EmpalmeColumnaEsquina.webp",
+          "cap": "Planta de la columna de esquina (40 × 40 cm) y empalme de las varas de los dos muros."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexos 3 y 6."
+      ],
+      "funcion": "Llevan el peso del techo hasta la cimentación y sostienen la malla del muro. En las esquinas se agrupan para formar columnas de 40 × 40 cm, abrazadas por estribos de hierro de 1/4\"; en los muros se colocan en pares dentro de los huecos de los bloques del sobrecimiento. Las varas horizontales se amarran a ellas por ambas caras.</p><p>Las columnas se paran con plomada, para que queden verticales, y se sostienen con contravientos provisionales. Después se marcan las posiciones de las varas del muro y se fijan en los huecos de los bloques.",
+      "materiales": [
+        [
+          "Material",
+          "Caña (vara de Castilla, caña brava o similar)"
+        ],
+        [
+          "Diámetro",
+          "aproximadamente 2,5 cm"
+        ],
+        [
+          "Colocación",
+          "en pares"
+        ],
+        [
+          "Columnas de esquina",
+          "40 × 40 cm, con estribos de hierro de 1/4\""
+        ],
+        [
+          "Largo",
+          "de 2,30 a 3,40 m, según la altura del muro bajo el techo inclinado"
+        ],
+        [
+          "Cantidad (módulo de 4 × 4 m)",
+          "56 varas"
+        ]
+      ]
+    },
+    "Varas Horizontales de Caña": {
+      "nombre": "Varas horizontales",
+      "sistema": "03 ESTRUCTURA",
+      "lead": "Varas de caña amarradas por ambas caras de las varas verticales; forman la malla del muro.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "294 varas"
+        ],
+        [
+          "Largo",
+          "3,24 m"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/estructura/EST-08_Planta_SecuenciaVarasHorizontales.webp",
+          "cap": "Paso 1: las varas se amarran a las verticales de izquierda a derecha, en una misma dirección."
+        },
+        {
+          "src": "img/estructura/EST-09_Planta_SecuenciaVarasOtraDireccion.webp",
+          "cap": "Paso 2: luego se amarran las varas en la otra dirección."
+        },
+        {
+          "src": "img/cerramiento/CER-02_Corte_CapasDelMuro.webp",
+          "cap": "Corte del muro: varas verticales y horizontales dentro del relleno de tierra."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexos 3, 7 y 8."
+      ],
+      "funcion": "Cierran la trama y sostienen el relleno: el barro entra entre las varas y queda trabado en la malla. Se amarran a las verticales primero de izquierda a derecha, en una misma dirección, y luego en la otra dirección, con 6 a 8 cm entre una y otra. En las esquinas se empalman con las de la columna, para que los muros queden unidos entre sí.",
+      "materiales": [
+        [
+          "Material",
+          "Caña de unos 2,5 cm de diámetro"
+        ],
+        [
+          "Separación",
+          "de 6 a 8 cm"
+        ],
+        [
+          "Amarre",
+          "alambre galvanizado o fibra vegetal tratada"
+        ],
+        [
+          "Largos (módulo de 4 × 4 m)",
+          "3,98 / 3,36 / 1,78 / 1,24 / 0,38 m"
+        ],
+        [
+          "Cantidad (módulo de 4 × 4 m)",
+          "unas 440 varas"
+        ]
+      ]
+    },
+    "Arriostres de Caña": {
+      "nombre": "Arriostres",
+      "sistema": "03 ESTRUCTURA",
+      "lead": "Varas de caña colocadas en diagonal en los muros, junto a las esquinas, que impiden que la trama se deforme.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "20 arriostres"
+        ],
+        [
+          "Largo",
+          "casi toda la altura del muro (2,65 m)"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/estructura/EST-07_Axo_Arriostres.webp",
+          "cap": "Arriostres en diagonal a los lados de la columna de esquina, colocados antes que las varas horizontales."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexos 3 y 7."
+      ],
+      "funcion": "Un marco de varas verticales y horizontales puede deformarse como un paralelogramo cuando el sismo lo empuja de lado. Los arriostres, también llamados contravientos, forman triángulos, que no se deforman, y así rigidizan el muro. Se fijan después de las varas verticales y antes de las horizontales, que luego los dejan atrapados en la trama.",
+      "materiales": [
+        [
+          "Material",
+          "Caña de unos 2,5 cm de diámetro"
+        ],
+        [
+          "Posición",
+          "en diagonal, a ambos lados de cada esquina"
+        ],
+        [
+          "Cantidad (módulo de 4 × 4 m)",
+          "60 contravientos de 0,90 m"
+        ]
+      ]
+    },
+    "Apoyos de Cubierta con Tubos de Hierro": {
+      "nombre": "Apoyos de cubierta",
+      "sistema": "03 ESTRUCTURA",
+      "lead": "Tubos de hierro que sostienen el borde del techo sobre el corredor.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "2 tubos y 2 bases"
+        ],
+        [
+          "Profundidad del corredor",
+          "1 m aprox."
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/estructura/EST-10_Corte_ApoyoTuboHierro.webp",
+          "cap": "Corte del corredor: tubo de hierro que recibe la viga del techo."
+        },
+        {
+          "src": "img/introduccion/INT-03_Elevacion_ViviendaSemilla.webp",
+          "cap": "Elevación: el tubo sostiene el extremo del techo sobre el corredor."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 17 y Anexo 4."
+      ],
+      "funcion": "El techo se prolonga más allá de los muros para formar un corredor, que protege las paredes de barro de la lluvia y el sol. En ese tramo el techo ya no descansa sobre muros, así que lo sostienen estos tubos. Cada tubo se apoya en una base de concreto que lo separa del suelo y de la humedad.",
+      "materiales": [
+        [
+          "Material",
+          "Tubo de hierro sobre base de concreto"
+        ],
+        [
+          "Diámetro",
+          "6 cm"
+        ],
+        [
+          "Altura del tubo",
+          "1,96 m"
+        ],
+        [
+          "Base",
+          "15 × 15 × 30 cm"
+        ]
+      ]
+    },
+    "Refuerzo Vanos en Mortero de Hormigón y Hierros": {
+      "nombre": "Refuerzo de vanos",
+      "sistema": "03 ESTRUCTURA",
+      "lead": "Viga corta de mortero de concreto reforzado con hierros de 1/4\", sobre la puerta y la ventana.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "2 refuerzos, uno sobre cada vano"
+        ],
+        [
+          "Largo",
+          "90 cm y 83 cm"
+        ],
+        [
+          "Sección",
+          "13 × 14 cm aprox."
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/estructura/EST-11_Corte_RefuerzoVano.webp",
+          "cap": "Corte del muro: refuerzo de mortero sobre el vano de la ventana."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexo 4."
+      ],
+      "funcion": "Una abertura interrumpe la trama de varas y debilita el muro justo donde se concentran los esfuerzos. Sobre cada vano se vacía esta viga corta (dintel), que reparte hacia los lados el peso del muro de encima. Así el muro no se hunde sobre la abertura y sus esquinas no se fisuran.",
+      "materiales": [
+        [
+          "Material",
+          "Mortero de concreto (cemento y arena) con hierros de 1/4\""
+        ],
+        [
+          "Ubicación",
+          "en la parte superior de cada vano"
+        ]
+      ]
+    },
+    "Relleno de Mortero de Barro y Paja para Columnas": {
+      "nombre": "Relleno de columnas",
+      "sistema": "04 CERRAMIENTO",
+      "lead": "Mortero de barro y paja que llena las columnas de varas de las esquinas. Se rellenan antes que los muros.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "4 columnas"
+        ],
+        [
+          "Altura",
+          "2,61 m (1,89 m en el lado bajo del techo)"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cerramiento/CER-01_Axo_RellenoColumna.webp",
+          "cap": "Relleno de la columna con barro y paja, antes que el muro."
+        },
+        {
+          "src": "img/cerramiento/CER-03_Axo_EstriboColumna.webp",
+          "cap": "Recubrimiento del estribo de hierro de 1/4\" con mortero de concreto para rigidizar la columna."
+        },
+        {
+          "src": "img/estructura/EST-06_Planta_EmpalmeColumnaEsquina.webp",
+          "cap": "Planta de la columna de esquina de 40 × 40 cm."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexos 6 y 7."
+      ],
+      "funcion": "Las columnas de 40 × 40 cm reciben el techo y amarran los dos muros que llegan a cada esquina. Por eso se rellenan primero: el barro envuelve las varas y forma un pilar macizo. Los estribos de hierro de 1/4\" que abrazan la columna se recubren con mortero de concreto para rigidizarla.",
+      "materiales": [
+        [
+          "Material",
+          "Mortero de barro y paja, en estado plástico"
+        ],
+        [
+          "Sección",
+          "40 × 40 cm"
+        ],
+        [
+          "Estribos",
+          "hierro de 1/4\" recubierto con mortero de concreto"
+        ],
+        [
+          "Orden",
+          "antes que los muros, por tramos de unos 50 cm"
+        ]
+      ]
+    },
+    "Relleno de Mortero de Barro y Paja para Muros": {
+      "nombre": "Relleno de muros",
+      "sistema": "04 CERRAMIENTO",
+      "lead": "Mortero de barro y paja que rellena la malla de varas de los muros y les da cuerpo. Se protege con un revoque de tierra en dos capas.",
+      "proceso": [
+        "Preparación: limpiar el muro de tierra y arena sueltas para que el repello se adhiera. Si se humedece, esperar a que el agua se absorba.",
+        "Primera capa: nivela las imperfecciones del muro. Espesor de 8 a 20 mm.",
+        "Incisiones: antes de que seque, rayar la primera capa con un cepillo de púas o clavos para que la segunda se adhiera mejor.",
+        "Afinado: capa delgada de protección y acabado, sobre la primera capa ya seca. Espesor de 1 a 2 mm.",
+        "Sellado: pasar una esponja con movimientos circulares, esperar de 15 a 20 minutos y pasar una brocha seca con movimientos rectos."
+      ],
+      "modelo": [
+        [
+          "Piezas",
+          "4 muros"
+        ],
+        [
+          "Espesor",
+          "15 cm"
+        ],
+        [
+          "Altura",
+          "2,59 m en el muro alto y 1,89 m en el lado bajo del techo"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cerramiento/CER-02_Corte_CapasDelMuro.webp",
+          "cap": "Capas del muro: varas, relleno de tierra, primera capa de repello y afinado (medidas en cm)."
+        },
+        {
+          "src": "img/cerramiento/CER-04_Pasos_Revestimiento.webp",
+          "cap": "Los cinco pasos del revestimiento del muro."
+        },
+        {
+          "src": "img/cerramiento/CER-01_Axo_RellenoColumna.webp",
+          "cap": "El muro se rellena por tramos, después de la columna."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 18 y Anexo 7."
+      ],
+      "funcion": "Se aplica en estado plástico por ambas caras, después de las columnas y por tramos de unos 50 cm de altura. El barro entra entre las varas y queda trabado en la malla. El muro terminado mide 14 cm: un relleno de tierra de 6 cm en el centro, una vara de 2,5 cm a cada lado y una capa de repello de 1,5 cm en cada cara.</p><p>El revestimiento protege el muro del clima y del uso, y lo hace más resistente ante un sismo. Es importante probar varias mezclas y cambiar las proporciones hasta lograr una que no se fisure.",
+      "materiales": [
+        [
+          "Relleno",
+          "barro y paja en estado plástico"
+        ],
+        [
+          "Espesor del muro",
+          "14 cm"
+        ],
+        [
+          "Primera capa",
+          "1 tierra arcillosa (tamiz de 5 mm) : 2 arena (tamiz de 5 mm) : 1/3 paja cortada a 3 cm"
+        ],
+        [
+          "Afinado",
+          "1 tierra (tamiz de 2 mm) : 3 a 4 arena fina"
+        ],
+        [
+          "Otras mezclas posibles",
+          "cal y arena; cal, arena y tierra; yeso y arena; yeso, cal y arena"
+        ]
+      ]
+    },
+    "Vigas de Madera Maciza": {
+      "nombre": "Vigas",
+      "sistema": "05 CUBIERTA",
+      "lead": "Vigas inclinadas de madera que van de muro a muro y dan la pendiente del techo.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "4 vigas"
+        ],
+        [
+          "Largo",
+          "4,70 m"
+        ],
+        [
+          "Ancho",
+          "8 cm"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-03_Corte_TraslapeAnclaje.webp",
+          "cap": "La viga recibe las correas y se sujeta al muro con un hierro de anclaje."
+        },
+        {
+          "src": "img/introduccion/INT-02_Corte_ViviendaSemilla.webp",
+          "cap": "Corte de la vivienda: la viga va del muro bajo al muro alto y se prolonga sobre el corredor."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, pp. 10 y 17."
+      ],
+      "funcion": "Se apoyan en la corona de cerramiento de los muros y, en el corredor, sobre los tubos de hierro. Siguen la pendiente del techo y reciben las correas. Los anclajes de hierro de 3/8\" las sujetan a los muros para que techo y casa se muevan juntos ante un sismo.",
+      "materiales": [
+        [
+          "Material",
+          "Madera maciza, seca y preservada"
+        ],
+        [
+          "Corte de la madera",
+          "en época seca, cuando tiene menos savia"
+        ],
+        [
+          "Secado",
+          "al aire libre, sin sol directo, apilada sobre terreno limpio y drenado"
+        ],
+        [
+          "Preservación",
+          "con brocha, por inmersión o a presión"
+        ]
+      ]
+    },
+    "Correas de Madera Maciza": {
+      "nombre": "Correas",
+      "sistema": "05 CUBIERTA",
+      "lead": "Listones de madera colocados sobre las vigas, en sentido perpendicular, donde se apoyan y se atan las tejas.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "12 correas"
+        ],
+        [
+          "Largo",
+          "3,27 m"
+        ],
+        [
+          "Sección",
+          "5 × 5 cm aprox."
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-01_Axo_TejasCorreasAlambre.webp",
+          "cap": "Las tejas se atan con alambre a las correas."
+        },
+        {
+          "src": "img/cubierta/CUB-03_Corte_TraslapeAnclaje.webp",
+          "cap": "Distancia entre correas: 40 cm, y 36,5 cm en el alero."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 17."
+      ],
+      "funcion": "Reciben las tejas y reparten su peso sobre las vigas. Su separación depende del largo de la teja: unos 40 cm entre una y otra, con la fila del alero un poco más corta. Las tejas de microconcreto necesitan una estructura pareja y más correas que las láminas onduladas.",
+      "materiales": [
+        [
+          "Material",
+          "Madera maciza, seca y preservada"
+        ],
+        [
+          "Separación",
+          "40 cm (36,5 cm en el alero)"
+        ]
+      ]
+    },
+    "Tejas de Micro-concreto": {
+      "nombre": "Tejas de microconcreto",
+      "sistema": "05 CUBIERTA",
+      "lead": "Tejas onduladas de microconcreto (mortero de cemento y arena fina) que forman la cubierta.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "192 tejas"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-01_Axo_TejasCorreasAlambre.webp",
+          "cap": "Tejas traslapadas y atadas con alambre a las correas."
+        },
+        {
+          "src": "img/cubierta/CUB-02_Alzado_InstalacionLateral.webp",
+          "cap": "Instalación lateral: la última teja remata contra el borde del techo."
+        },
+        {
+          "src": "img/cubierta/CUB-03_Corte_TraslapeAnclaje.webp",
+          "cap": "Traslape de las tejas sobre las correas."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 17."
+      ],
+      "funcion": "Aíslan del calor y del ruido de la lluvia mejor que las láminas de zinc, y mantienen el techo liviano. Se colocan desde el alero hacia arriba, traslapadas, y cada teja se ata con alambre a una correa. En los bordes laterales, la última onda remata contra la cenefa.",
+      "materiales": [
+        [
+          "Material",
+          "Microconcreto (cemento y arena fina)"
+        ],
+        [
+          "Consumo",
+          "12,5 tejas por metro cuadrado de techo"
+        ],
+        [
+          "Paso entre correas",
+          "40 cm"
+        ],
+        [
+          "Remate lateral",
+          "20 cm entre ondas y 9 cm hasta el borde"
+        ]
+      ]
+    },
+    "Alambres de Fijación de Tejas": {
+      "nombre": "Alambres de fijación de tejas",
+      "sistema": "05 CUBIERTA",
+      "lead": "Amarres de alambre que sujetan cada teja a su correa.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "192 amarres, uno por teja"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-01_Axo_TejasCorreasAlambre.webp",
+          "cap": "Fijación de las tejas con alambre a las correas."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 17."
+      ],
+      "funcion": "Evitan que el viento o un sismo desplacen o levanten las tejas. El alambre pasa por el resalte de la teja y se tuerce alrededor de la correa, de modo que cada pieza queda atada a la estructura.",
+      "materiales": [
+        [
+          "Material",
+          "Alambre galvanizado"
+        ],
+        [
+          "Cantidad",
+          "uno por teja"
+        ]
+      ]
+    },
+    "Anclajes de Muro Techo con Hierro 3/8\"": {
+      "nombre": "Anclajes de muro a techo",
+      "sistema": "05 CUBIERTA",
+      "lead": "Varillas de hierro de 3/8\" que sujetan las vigas del techo a los muros.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "12 anclajes"
+        ],
+        [
+          "Largo",
+          "55 cm"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-04_Corte_AnclajeMuroTecho.webp",
+          "cap": "Anclaje de muro a techo con hierro de 3/8\"."
+        },
+        {
+          "src": "img/cubierta/CUB-03_Corte_TraslapeAnclaje.webp",
+          "cap": "Hierro de sujeción entre la viga y el muro."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, pp. 4, 17 y Anexo 4."
+      ],
+      "funcion": "Las vigas de techo sueltas son una de las causas de daño más comunes en un sismo: el techo se desplaza o se cae. Estos hierros salen del remate del muro y abrazan la viga, de modo que techo y muros se muevan como una sola pieza.",
+      "materiales": [
+        [
+          "Material",
+          "Varilla de hierro de 3/8\" (9,5 mm)"
+        ],
+        [
+          "Ubicación",
+          "en el remate de los muros, en cada apoyo de viga"
+        ]
+      ]
+    },
+    "Corona de Cerramiento en Madera Maciza": {
+      "nombre": "Corona de cerramiento",
+      "sistema": "05 CUBIERTA",
+      "lead": "Viga collar de madera que remata la parte alta de los muros y los une en un anillo continuo.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "20"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-05_Corte_VigaCollarCorona.webp",
+          "cap": "Detalle de la viga collar y la corona de cerramiento en el remate del muro."
+        }
+      ],
+      "fuentes": [
+        "Carazas 2014, pp. 22 y 47.",
+        "Guía 2002, p. 5."
+      ],
+      "funcion": "Recibe las vigas del techo, reparte su peso a lo largo de los muros y amarra entre sí la parte alta de todos los muros. Así la caja de muros trabaja como un cubo, la forma que mejor resiste el sismo. Se arma con piezas de madera a cada cara del muro que abrazan las varas verticales. Darle al techo una viga collar es uno de los refuerzos que Carazas propone para mejorar la técnica ancestral.",
+      "materiales": [
+        [
+          "Material",
+          "Madera maciza, seca y preservada"
+        ],
+        [
+          "Disposición",
+          "piezas a cada cara del muro, abrazando las varas verticales"
+        ]
+      ]
+    },
+    "Cenefa de Madera Tratada": {
+      "nombre": "Cenefa",
+      "sistema": "05 CUBIERTA",
+      "lead": "Tablas de madera tratada que cierran y rematan los bordes del techo.",
+      "proceso": [],
+      "modelo": [
+        [
+          "Piezas",
+          "4 tablas, una por borde del techo"
+        ],
+        [
+          "Espesor",
+          "2,5 cm"
+        ]
+      ],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-02_Alzado_InstalacionLateral.webp",
+          "cap": "Borde lateral del techo, donde la última teja remata contra la cenefa."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, pp. 10 y 17."
+      ],
+      "funcion": "Tapa las cabezas de vigas y correas, las protege de la lluvia y del sol y le da un borde limpio al alero. En los lados del techo, la última teja remata contra ella.",
+      "materiales": [
+        [
+          "Material",
+          "Madera tratada (preservada contra humedad e insectos)"
+        ]
+      ]
+    }
+  },
+  "materiales": {
+    "barro": {
+      "nombre": "Barro y paja",
+      "lead": "Tierra arcillosa mezclada con agua y paja. Es el material que da cuerpo a muros y columnas.",
+      "proceso": [],
+      "modelo": [],
+      "imagenes": [
+        {
+          "src": "img/cerramiento/CER-01_Axo_RellenoColumna.webp",
+          "cap": "Relleno de barro y paja en la columna y el muro."
+        },
+        {
+          "src": "img/cerramiento/CER-02_Corte_CapasDelMuro.webp",
+          "cap": "El barro envuelve las varas dentro del muro."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, pp. 7–9."
+      ],
+      "descripcion": "La tierra viene de la roca desgastada y mezcla piedras, gravas, arenas, limos y arcillas: la arcilla es el pegamento y la arena, el esqueleto. Para rellenar la trama se prepara en estado plástico. Primero la arcilla absorbe agua y se hincha; después, al secar, se contrae y aprieta los demás granos. Si la mezcla queda bien compacta, la tierra seca resiste a compresión del orden de 3 MPa.</p><p>Una tierra demasiado arcillosa se fisura al secar: se corrige con arena y con paja, que limita el tamaño de las fisuras. La capa superficial del terreno, con materia orgánica, se deja para el cultivo.",
+      "propiedades": [
+        [
+          "Tierra ideal",
+          "a la vez arenosa y arcillosa"
+        ],
+        [
+          "Evitar",
+          "tierras limosas y orgánicas"
+        ],
+        [
+          "Prueba del cigarro",
+          "de 7 a 15 cm: buena tierra"
+        ],
+        [
+          "Prueba de la pastilla",
+          "menos de 1 mm de retracción"
+        ],
+        [
+          "Paja",
+          "cortada a unos 3 cm"
+        ],
+        [
+          "Resistencia seca",
+          "unos 3 MPa a compresión"
+        ]
+      ]
+    },
+    "cana": {
+      "nombre": "Caña",
+      "lead": "Varas de caña de unos 2,5 cm de diámetro que forman toda la estructura de muros y columnas, sin madera.",
+      "proceso": [],
+      "modelo": [],
+      "imagenes": [
+        {
+          "src": "img/estructura/EST-04_Alzado_CorteDespuesDelNudo.webp",
+          "cap": "La caña se corta siempre después de un nudo."
+        },
+        {
+          "src": "img/estructura/EST-05_Axo_AmarreVaras.webp",
+          "cap": "Amarre de las varas en un cruce."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 11 y Anexo 6.",
+        "Carazas 2014, p. 23."
+      ],
+      "descripcion": "Las cañas son gramíneas de tallo recto, cilíndrico y hueco: livianas, resistentes y fáciles de trabajar con herramientas manuales. En la primera semilla se usó la vara de Castilla, abundante en la región. También sirven la caña brava (Gynerium sagittatum), la caña gigante (Arundo donax) o el bambú.</p><p>Se cortan en época seca, en luna menguante y con la planta adulta, de 30 a 40 cm sobre el suelo y siempre después de un nudo. Se dejan curar de pie de 4 a 8 días, con sus ramas, y se secan unos 60 días bajo techo hasta bajar del 15 % de humedad; con menos humedad los hongos e insectos no la atacan. Por último se preservan, por ejemplo por inmersión en agua con sal o cal, o en agua limpia durante un mes, cambiándola cada día.",
+      "propiedades": [
+        [
+          "Diámetro",
+          "2,5 cm aprox."
+        ],
+        [
+          "Especies",
+          "vara de Castilla, caña brava, caña gigante, bambú"
+        ],
+        [
+          "Humedad de uso",
+          "menos del 15 %"
+        ],
+        [
+          "Amarres",
+          "alambre galvanizado o fibra vegetal tratada"
+        ]
+      ]
+    },
+    "madera": {
+      "nombre": "Madera",
+      "lead": "Madera maciza, seca y preservada, solo en la estructura del techo.",
+      "proceso": [],
+      "modelo": [],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-05_Corte_VigaCollarCorona.webp",
+          "cap": "Viga collar y techo de madera."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 10."
+      ],
+      "descripcion": "El Bahareque Cerén no usa madera en muros ni columnas, para evitar la tala. En este modelo la madera aparece solo en el techo: vigas, correas, corona de cerramiento y cenefa.</p><p>Para que dure, la madera se corta en época seca, cuando tiene menos savia, y se deja reposar unos 30 días. Luego se seca al aire libre, sin sol directo, apilada sobre terreno limpio y drenado, y se preserva con brocha, por inmersión o a presión.",
+      "propiedades": [
+        [
+          "Uso",
+          "vigas, correas, corona de cerramiento y cenefa"
+        ],
+        [
+          "Corte",
+          "en época seca"
+        ],
+        [
+          "Secado",
+          "al aire libre, sin sol directo"
+        ],
+        [
+          "Preservación",
+          "con brocha, por inmersión o a presión"
+        ]
+      ]
+    },
+    "hormigon": {
+      "nombre": "Hormigón y mortero de cemento",
+      "lead": "Cemento, arena y piedra en las piezas que tocan el suelo o tienen que ser rígidas.",
+      "proceso": [],
+      "modelo": [],
+      "imagenes": [
+        {
+          "src": "img/cimentacion/CIM-02_Corte_CimientoSobrecimiento.webp",
+          "cap": "Cimiento y sobrecimiento."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 13 y Anexos 2 y 4.",
+        "Carazas 2014, p. 23."
+      ],
+      "descripcion": "Se usa solo donde la tierra no conviene: en el cimiento de concreto ciclópeo, en los bloques huecos del sobrecimiento, en el acabado del piso, en los refuerzos sobre los vanos y en las tejas de microconcreto. Carazas lo presenta como un aporte racional de un material actual: poco volumen, puesto donde más rinde. En este proyecto «hormigón» y «concreto» nombran el mismo material.",
+      "propiedades": [
+        [
+          "Cimiento",
+          "concreto ciclópeo, 25 × 40 cm"
+        ],
+        [
+          "Sobrecimiento",
+          "bloques huecos de 40 × 15 × 20 cm"
+        ],
+        [
+          "Piso",
+          "revestimiento de arena y cemento"
+        ],
+        [
+          "Vanos",
+          "mortero de concreto con hierros de 1/4\""
+        ],
+        [
+          "Cubierta",
+          "tejas de microconcreto"
+        ]
+      ]
+    },
+    "hierro": {
+      "nombre": "Hierro y acero",
+      "lead": "Hierro en piezas puntuales que unen y refuerzan: tubos, varillas, estribos y alambre.",
+      "proceso": [],
+      "modelo": [],
+      "imagenes": [
+        {
+          "src": "img/cubierta/CUB-04_Corte_AnclajeMuroTecho.webp",
+          "cap": "Anclaje de muro a techo con hierro de 3/8\"."
+        },
+        {
+          "src": "img/estructura/EST-10_Corte_ApoyoTuboHierro.webp",
+          "cap": "Tubo de hierro en el corredor."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, p. 17 y Anexos 4 y 7."
+      ],
+      "descripcion": "Se usa en poca cantidad, en los puntos donde hay que unir piezas o resistir tracción: los tubos que sostienen el techo del corredor, los hierros de 1/4\" de los refuerzos de vanos y de los estribos de las columnas, los anclajes de 3/8\" que atan el techo a los muros y el alambre galvanizado que amarra tejas y varas.",
+      "propiedades": [
+        [
+          "Apoyos",
+          "tubo de hierro de 6 cm"
+        ],
+        [
+          "Refuerzos y estribos",
+          "hierro de 1/4\" (6 mm)"
+        ],
+        [
+          "Anclajes muro-techo",
+          "hierro de 3/8\" (9,5 mm)"
+        ],
+        [
+          "Amarres",
+          "alambre galvanizado"
+        ]
+      ]
+    },
+    "piedra": {
+      "nombre": "Piedra",
+      "lead": "Piedra del lugar en la cimentación y en la base del piso.",
+      "proceso": [],
+      "modelo": [],
+      "imagenes": [
+        {
+          "src": "img/suelo/SUE-01_Corte_PisoEmpedrado.webp",
+          "cap": "Piso empedrado."
+        },
+        {
+          "src": "img/cimentacion/CIM-02_Corte_CimientoSobrecimiento.webp",
+          "cap": "Cimiento de piedra."
+        }
+      ],
+      "fuentes": [
+        "Guía 2002, Anexo 4.",
+        "Carazas 2014, p. 23."
+      ],
+      "descripcion": "La piedra no absorbe el agua del suelo y resiste bien la compresión. Por eso va en las partes que están en contacto con el terreno: mezclada en el concreto ciclópeo del cimiento y como empedrado bajo el piso. En la primera semilla la cimentación fue de piedra asentada con mortero de cal y arena.",
+      "propiedades": [
+        [
+          "Cimiento",
+          "piedra grande dentro del concreto ciclópeo"
+        ],
+        [
+          "Piso",
+          "empedrado de 7 cm"
+        ]
+      ]
+    }
+  }
+}
