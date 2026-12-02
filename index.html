@@ -230,12 +230,12 @@ const ELEMENTOS_INFO = {
   'Relleno de Mortero de Barro y Paja para Columnas': { color:'#d9b98b', radial:0.34, esquina:true },   // mismo barro que los muros
   // Cada muro (objeto completo en Rhino) se separa hacia afuera según su eje
   [MUROS]:                                            { color:'#ddbd90', radial:0.34 },
-  'Cenefa de Madera Tratada':                         { color:'#93633d' },
-  'Vigas de Madera Maciza':                           { color:'#a0703f' },
-  'Correas de Madera Maciza':                         { color:'#b0804d' },
+  'Cenefa de Madera Tratada':                         { color:'#7d6450' },
+  'Vigas de Madera Maciza':                           { color:'#8c735a' },
+  'Correas de Madera Maciza':                         { color:'#9a8064' },
   // Las tejas (y sus alambres) se levantan un poco más que la estructura de madera
   'Tejas de Micro-concreto':                          { color:'#86847f', aristas:false, despiece:[0,0.17,0] },   // microcemento gris
-  'Corona de Cerramiento en Madera Maciza':           { color:'#a57a4e' },
+  'Corona de Cerramiento en Madera Maciza':           { color:'#927a62' },
   'Anclajes de Muro Techo con Hierro 3/8"':           { color:'#3d3d3d', aristas:false },
   'Alambres de Fijación de Tejas':                    { color:'#4a4a4a', aristas:false, despiece:[0,0.17,0] },
 };
@@ -760,7 +760,7 @@ function resaltar(list){
   const act = activos();
   for (const e of ELEMENTOS){
     const on = (list && list.includes(e)) || (sel && act.includes(e));
-    e.mat.emissive.set(on ? (act.includes(e) ? '#3a1c0c' : '#2a1a0c') : 0);
+    e.mat.emissive.set(on ? (act.includes(e) ? '#2b2925' : '#23211e') : 0);   // realce neutro (sin teñir de naranja)
   }
   invalidate();
 }
