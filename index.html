@@ -128,6 +128,14 @@
   #panel ul{margin:0;padding:0;list-style:none}
   #panel li{font-size:14px;line-height:1.5;padding:7px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:12px}
   #panel li span:last-child{color:var(--muted);text-align:right}
+  #panel ol{margin:0 0 10px;padding-left:22px}
+  #panel ol li{display:list-item;border:0;padding:3px 0 3px 4px}
+  #panel ol li::marker{color:var(--accent);font-weight:600;font-size:13px}
+  #panel .notas{background:var(--bg);border-radius:10px;padding:2px 14px 6px;margin-top:22px}
+  #panel .notas h3{margin-top:12px}
+  #panel .notas li:last-child{border-bottom:0}
+  #panel .fuentes{margin-top:26px;padding-top:4px;border-top:1px solid var(--line)}
+  #panel .fuentes p{font-size:11.5px;line-height:1.45;color:var(--muted);margin:0 0 4px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chips button{all:unset;cursor:pointer;font-size:12.5px;line-height:1.3;padding:6px 11px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;gap:7px}
   .chips button:hover{border-color:var(--ink)}
@@ -205,6 +213,7 @@
 </div>
 
 <nav id="docs">
+  <button class="btn" data-doc="intro">Introducción</button>
   <button class="btn" data-doc="proceso">Proceso</button>
   <button class="btn" data-doc="anexos">Anexos</button>
 </nav>
@@ -313,10 +322,30 @@ const DOCUMENTOS = {
       { titulo:'Guía de Construcción Parasísmica', detalle:'Anexo, págs. 20 a 28', paginas:28, peso:'4,7 MB',
         src:'anexos/guia-construccion-parasismica-anexo.pdf' },
     ] },
+  // Introducción y créditos: textos de contenido.json (introduccion y proyecto)
+  intro: { tipo:'doc', id:'intro', nombre:'Introducción', lead:'', texto:'', datos:[], imagenes:[], fuentes:[] },
   proceso: { tipo:'doc', id:'proceso', nombre:'Proceso', lead:'',
     imagenes:[ /* {src:'proceso/01.webp', cap:'…'} */ ] },
 };
-const LISTA_DOCS = [DOCUMENTOS.proceso, DOCUMENTOS.anexos];
+const LISTA_DOCS = [DOCUMENTOS.intro, DOCUMENTOS.proceso, DOCUMENTOS.anexos];
+
+/* Textos e imágenes: vienen de contenido.json, que se genera desde los .txt de 01_info y 03_sistemas
+   (ver 07_web_listo/LEEME.md; no editar el JSON a mano). Se mezclan con las tablas de arriba
+   sin borrar colores, fotos ni reglas de despiece. */
+let PROYECTO = null;
+function mezclarContenido(c){
+  for (const [k, {elementos, ...v}] of Object.entries(c.sistemas || {})) Object.assign(SISTEMAS_INFO[k] ||= {}, v);
+  for (const [capa, {nombre, sistema, ...v}] of Object.entries(c.elementos || {})){
+    const k = Object.keys(ELEMENTOS_INFO).find(x=> coincide(capa, x)) || capa;
+    Object.assign(ELEMENTOS_INFO[k] ||= {}, v);
+  }
+  for (const m of MATERIALES){ const {nombre, elementos, ...v} = c.materiales?.[m.id] || {}; Object.assign(m, v); }
+  if (c.introduccion){ const {titulo, ...v} = c.introduccion; Object.assign(DOCUMENTOS.intro, v); }
+  PROYECTO = c.proyecto || null;
+}
+// no-cache: el navegador pregunta siempre si hay una versión nueva del texto
+const pContenido = fetch('contenido.json', {cache:'no-cache'}).then(r=> r.json()).then(mezclarContenido)
+  .catch(err=> console.warn('No se pudo cargar contenido.json', err));
 
 // Coincidencia por nombre de capa (tolera que en Rhino se agregue algo al final, ej. ' 1/4"')
 // (Fierro y Hierro cuentan como lo mismo, por si el modelo trae el nombre antiguo)
@@ -449,7 +478,7 @@ function crearElemento(node){
   let s = SISTEMAS.find(x=>x.key===sk);
   if (!s){
     s = { key:sk, nombre:nombreSistema(sk), despiece:SISTEMAS_INFO[sk]?.despiece || [0,0,0],
-          lead:'', descripcion:'', imagenes:[], ...(SISTEMAS_INFO[sk]||{}), elementos:[] };
+          lead:'', descripcion:'', imagenes:[], proceso:[], modelo:[], fuentes:[], ...(SISTEMAS_INFO[sk]||{}), elementos:[] };
     SISTEMAS.push(s);
   }
   // Color de la capa en Rhino (el exportador lo guarda tal cual, sin conversión de espacio de color)
@@ -458,7 +487,7 @@ function crearElemento(node){
   // El cargador "limpia" los nombres (espacios → _), así que se usa la ruta original de la capa
   const capa = ex.layer ? ex.layer.split('::').pop() : node.name;
   const info = buscarInfo(capa);
-  const e = { capa, nombre:nombreVisible(capa), color:rhinoColor, lead:'', funcion:'', materiales:[], imagenes:[],
+  const e = { capa, nombre:nombreVisible(capa), color:rhinoColor, lead:'', funcion:'', materiales:[], imagenes:[], proceso:[], modelo:[], fuentes:[],
               ...info, sistema:s, node, meshes:[], lines:[], fade:0, fadeTarget:0 };
   e.base = new THREE.Color(e.color);
   e.mat  = new THREE.MeshLambertMaterial({color:e.base, side:THREE.DoubleSide,
@@ -474,7 +503,12 @@ function crearElemento(node){
 
 // Cambiar este número cada vez que se exporte el modelo: obliga al navegador a descargar la versión nueva
 const VERSION_MODELO = '2026-12-02c';
-new GLTFLoader().load('modelo/bahareque.glb?v=' + VERSION_MODELO, gltf=>{
+Promise.all([
+  new GLTFLoader().loadAsync('modelo/bahareque.glb?v=' + VERSION_MODELO, xhr=>{
+    if (xhr.total) document.getElementById('loadbar').style.width = (100*xhr.loaded/xhr.total)+'%';
+  }),
+  pContenido,
+]).then(([gltf])=>{
   gltf.scene.updateMatrixWorld(true);
   const root = gltf.scene.getObjectByName('Modelo') || gltf.scene;
 
@@ -602,9 +636,7 @@ new GLTFLoader().load('modelo/bahareque.glb?v=' + VERSION_MODELO, gltf=>{
 
   const ld = document.getElementById('loading');
   ld.style.opacity = 0; setTimeout(()=> ld.remove(), 700);
-}, xhr=>{
-  if (xhr.total) document.getElementById('loadbar').style.width = (100*xhr.loaded/xhr.total)+'%';
-}, err=>{
+}).catch(err=>{
   console.error(err);
   document.querySelector('#loading div').textContent = 'No se pudo cargar el modelo (abre la página desde un servidor).';
 });
@@ -658,7 +690,7 @@ function construirMateriales(){
     m.color = m.color || m.elementos[0]?.color || '#a89c8c';
     for (const e of m.elementos) (e.mats ||= []).push(m);
     m.lead ||= ''; m.descripcion ||= ''; m.propiedades ||= []; m.imagenes ||= [];
-    m.maqueta ||= ''; m.maquetaImagenes ||= [];
+    m.maqueta ||= ''; m.maquetaImagenes ||= []; m.proceso ||= []; m.modelo ||= []; m.fuentes ||= [];
     const b = document.createElement('button'); b.className = 'mat-btn';
     b.innerHTML = `<span class="disc" style='background:${fondoMaterial(m)}'></span><span>${m.corto}</span>`;
     b.onclick = ()=> (sel && sel.obj===m) ? reset() : seleccionar(m);
@@ -680,6 +712,23 @@ const galeria = imgs => {
     ${im.cap?`<figcaption>${im.cap}</figcaption>`:''}</figure>`).join('')}</div>`;
 };
 const pendiente = txt => txt || `<span style="color:var(--muted)">${PENDIENTE}</span>`;
+// Piezas comunes del panel (cada una desaparece si no hay datos)
+const lista    = pares => pares?.length ? `<ul>${pares.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>` : '';
+const pasos    = p => p?.length ? `<p class="sub">Paso a paso</p><ol>${p.map(x=>`<li>${x}</li>`).join('')}</ol>` : '';
+const notas    = n => n?.items?.length ? `<div class="notas"><h3>${n.titulo}</h3>${lista(n.items)}</div>` : '';
+const enModelo = o => o.modelo?.length ? `<h3>En el modelo</h3>${lista(o.modelo)}` : '';
+const imagenes = o => o.imagenes?.length ? `<h3>Imágenes</h3>${galeria(o.imagenes)}` : '';
+const fuentes  = o => o.fuentes?.length ? `<div class="fuentes"><h3>Fuentes</h3>${o.fuentes.map(f=>`<p>${f}</p>`).join('')}</div>` : '';
+function creditos(p){
+  if (!p) return '';
+  const filas = [
+    ['Asignatura', [p.asignatura, p.semestre].filter(Boolean).join(' · ')],
+    ['Universidad', [p.universidad, p.escuela].filter(Boolean).join('<br>')],
+    ['Docente', p.docente], ['Asistente', p.asistente],
+    ['Estudiantes', (p.estudiantes||[]).join('<br>')],
+  ].filter(([,b])=> b);
+  return `<h3>Créditos</h3>${lista(filas)}`;
+}
 
 function llenarPanel(){
   if (sel.tipo==='sis'){
@@ -692,27 +741,44 @@ function llenarPanel(){
       <h3>Elementos</h3>
       <div class="chips">${s.elementos.map(e=>`<button data-el="${ELEMENTOS.indexOf(e)}"><i style="background:${e.color}"></i>${e.nombre}</button>`).join('')}</div>
       <h3>Cómo funciona</h3><p>${pendiente(s.descripcion)}</p>
-      <h3>Imágenes</h3>${galeria(s.imagenes)}
+      ${pasos(s.proceso)}
+      ${notas(s.notas)}
+      ${enModelo(s)}
+      ${imagenes(s)}
+      ${fuentes(s)}
       <div class="navrow">
         <button class="btn" data-sis="${SISTEMAS.indexOf(prev)}">← ${prev.nombre}</button>
         <button class="btn" data-sis="${SISTEMAS.indexOf(next)}">${next.nombre} →</button>
       </div>`;
   } else if (sel.tipo==='doc'){
-    const d = sel.obj, otro = d.id==='anexos' ? DOCUMENTOS.proceso : DOCUMENTOS.anexos;
-    pCrumb.textContent = 'Documentación'; pCrumb.classList.add('static'); pCrumb.onclick = null;
+    const d = sel.obj, k = LISTA_DOCS.indexOf(d), prev = LISTA_DOCS[k-1], next = LISTA_DOCS[k+1];
+    pCrumb.textContent = d.id==='intro' ? 'Acerca del proyecto' : 'Documentación'; pCrumb.classList.add('static'); pCrumb.onclick = null;
     pTitle.textContent = d.nombre;
-    pBody.innerHTML = d.id==='anexos' ? `
-      <p class="lead">${pendiente(d.lead)}</p>
+    const navDocs = `<div class="navrow">
+        ${prev ? `<button class="btn" data-doc="${prev.id}">← ${prev.nombre}</button>` : '<span></span>'}
+        ${next ? `<button class="btn" data-doc="${next.id}">${next.nombre} →</button>` : '<span></span>'}
+      </div>`;
+    const lead = d.lead ? `<p class="lead">${d.lead}</p>` : '';
+    pBody.innerHTML = d.id==='intro' ? `
+      ${lead}
+      ${d.texto ? `<p>${d.texto}</p>` : ''}
+      ${d.datos.length ? `<h3>Datos</h3>${lista(d.datos)}` : ''}
+      ${imagenes(d)}
+      ${creditos(PROYECTO)}
+      ${fuentes(d)}
+      ${navDocs}`
+    : d.id==='anexos' ? `
+      ${lead}
       ${d.archivos.map(a=>`<div class="doc-card"><div class="ico">PDF</div><div>
         <h5>${a.titulo}</h5>
         <p class="meta">${[a.autor, a.detalle, a.paginas+' págs.', a.peso].filter(Boolean).join(' · ')}</p>
         <div class="acts"><a class="btn" href="${a.src}" target="_blank" rel="noopener">Abrir</a><a class="btn" href="${a.src}" download>Descargar</a></div>
       </div></div>`).join('')}
-      <div class="navrow"><button class="btn" data-doc="${otro.id}">← ${otro.nombre}</button><span></span></div>`
+      ${navDocs}`
     : `
-      <p class="lead">${pendiente(d.lead)}</p>
+      ${lead}
       ${galeria(d.imagenes)}
-      <div class="navrow"><span></span><button class="btn" data-doc="${otro.id}">${otro.nombre} →</button></div>`;
+      ${navDocs}`;
   } else if (sel.tipo==='mat'){
     const m = sel.obj;
     pCrumb.textContent = 'Material básico'; pCrumb.classList.add('static'); pCrumb.onclick = null;
@@ -730,8 +796,11 @@ function llenarPanel(){
       <p>${m.maqueta || '<span style="color:var(--muted)">Por definir: cómo se representó este material en la maqueta real.</span>'}</p>
       ${m.maquetaImagenes.length ? galeria(m.maquetaImagenes) : ''}
       ${m.descripcion ? `<h3>Características</h3><p>${m.descripcion}</p>` : ''}
-      ${m.propiedades.length ? `<ul>${m.propiedades.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>` : ''}
-      <h3>Imágenes</h3>${galeria(m.imagenes)}
+      ${lista(m.propiedades)}
+      ${pasos(m.proceso)}
+      ${enModelo(m)}
+      ${imagenes(m)}
+      ${fuentes(m)}
       <div class="navrow">
         <button class="btn" data-mat="${MATERIALES.indexOf(prev)}">← ${prev.corto}</button>
         <button class="btn" data-mat="${MATERIALES.indexOf(next)}">${next.corto} →</button>
@@ -742,13 +811,17 @@ function llenarPanel(){
     pCrumb.onclick = ()=> seleccionar(s);
     pTitle.textContent = e.nombre;
     const i = ELEMENTOS.indexOf(e), prev = ELEMENTOS[(i-1+ELEMENTOS.length)%ELEMENTOS.length], next = ELEMENTOS[(i+1)%ELEMENTOS.length];
+    const chips = (e.mats||[]).length ? `<div class="chips" style="margin-bottom:10px">${e.mats.map(m=>`<button data-mat="${MATERIALES.indexOf(m)}"><i class="disc" style='background:${fondoMaterial(m)}'></i>${m.corto}</button>`).join('')}</div>` : '';
     pBody.innerHTML = `
       <p class="lead">${pendiente(e.lead)}</p>
       <h3>Cómo funciona</h3><p>${pendiente(e.funcion)}</p>
+      ${pasos(e.proceso)}
       <h3>Materiales y medidas</h3>
-      ${(e.mats||[]).length ? `<div class="chips" style="margin-bottom:10px">${e.mats.map(m=>`<button data-mat="${MATERIALES.indexOf(m)}"><i class="disc" style='background:${fondoMaterial(m)}'></i>${m.corto}</button>`).join('')}</div>` : ''}
-      ${e.materiales.length ? `<ul>${e.materiales.map(([a,b])=>`<li><span>${a}</span><span>${b}</span></li>`).join('')}</ul>` : `<p>${pendiente('')}</p>`}
-      <h3>Imágenes</h3>${galeria(e.imagenes)}
+      ${chips}
+      ${e.materiales.length ? lista(e.materiales) : `<p>${pendiente('')}</p>`}
+      ${enModelo(e)}
+      ${imagenes(e)}
+      ${fuentes(e)}
       <div class="navrow">
         <button class="btn" data-el="${ELEMENTOS.indexOf(prev)}" title="${prev.nombre}">← ${prev.nombre}</button>
         <button class="btn" data-el="${ELEMENTOS.indexOf(next)}" title="${next.nombre}">${next.nombre} →</button>
