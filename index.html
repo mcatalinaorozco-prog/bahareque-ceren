@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- VERSIÓN DE PRUEBA: quitar esta línea al publicar la versión final -->
 <meta name="robots" content="noindex, nofollow">
-<title>Bahareque · Joya de Cerén — Sistema constructivo</title>
+<title>Bahareque Cerén — Sistema constructivo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
@@ -24,7 +24,8 @@
   #beta{position:fixed;top:14px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
     background:var(--accent-soft);color:var(--accent);padding:5px 12px;border-radius:999px;font-weight:600;pointer-events:none;z-index:5}
   header .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  header h1{font-weight:600;font-size:29px;line-height:1.1;letter-spacing:-.025em;margin:6px 0 4px}
+  header h1{font-weight:600;font-size:29px;line-height:1.1;letter-spacing:.01em;margin:6px 0 6px;text-transform:uppercase}
+  header h1 br.m{display:none}
   header p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
 
   /* Índice: sistemas y elementos */
@@ -49,7 +50,7 @@
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 4px 12px -4px rgba(40,30,20,.4)}
   #panel .sub{font-size:12.5px;color:var(--muted);margin:14px 0 6px}
   .sys-btn,.el-btn{all:unset;cursor:pointer;display:grid;align-items:center;border-radius:8px;transition:background .2s,opacity .3s,color .2s}
-  .sys-btn{grid-template-columns:28px 1fr 14px;gap:6px;padding:9px 10px;font-size:14px;font-weight:600}
+  .sys-btn{grid-template-columns:28px 1fr 14px;gap:6px;padding:9px 10px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
   .sys-btn .num{color:var(--muted);font-size:13px;font-weight:400}
   .sys-btn .caret{color:var(--muted);font-size:10px;transition:transform .3s}
   .sys.open .sys-btn .caret{transform:rotate(90deg)}
@@ -89,7 +90,32 @@
   #panel .crumb{all:unset;cursor:pointer;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
   #panel .crumb:hover{text-decoration:underline}
   #panel .crumb.static{cursor:default;text-decoration:none}
-  #panel h2{font-weight:600;font-size:24px;letter-spacing:-.02em;margin:6px 0 0;line-height:1.2}
+  #panel h2{font-weight:600;font-size:21px;letter-spacing:.01em;margin:6px 0 0;line-height:1.25;text-transform:uppercase}
+
+  /* Botones de documentación (arriba a la derecha) */
+  #docs{position:fixed;top:18px;right:24px;display:flex;gap:8px;z-index:6;transition:opacity .3s}
+  #docs .btn{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:11.5px}
+  #docs .btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  /* Anexos */
+  .doc-card{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+  .doc-card .ico{width:44px;height:56px;border-radius:4px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;
+    font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+  #panel .doc-card h5{margin:0 0 4px;font-size:14px;font-weight:600;line-height:1.35}
+  #panel .doc-card .meta{font-size:12px;color:var(--muted);margin:0 0 10px;line-height:1.4}
+  .doc-card .acts{display:flex;gap:8px;flex-wrap:wrap}
+  .doc-card .acts .btn{font-size:12px;padding:7px 13px;text-decoration:none;color:var(--ink)}
+  .gallery img{cursor:zoom-in}
+  /* Visor de imágenes a pantalla completa */
+  #lightbox{position:fixed;inset:0;background:rgba(24,20,16,.9);display:none;place-items:center;z-index:40}
+  #lightbox.on{display:grid}
+  #lightbox figure{margin:0;text-align:center}
+  #lightbox img{max-width:90vw;max-height:82vh;border-radius:6px;display:block;margin:auto}
+  #lightbox figcaption{color:#e9e2d7;font-size:13px;margin-top:10px}
+  #lightbox button{all:unset;cursor:pointer;position:absolute;color:#fff;font-size:30px;width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+  #lightbox button:hover{background:rgba(255,255,255,.12)}
+  #lightbox .lb-close{top:14px;right:14px;font-size:20px}
+  #lightbox .lb-prev{left:12px;top:50%;transform:translateY(-50%)} #lightbox .lb-next{right:12px;top:50%;transform:translateY(-50%)}
+  #lightbox.single .lb-prev,#lightbox.single .lb-next{display:none}
   #panel .close{all:unset;position:absolute;top:16px;right:16px;cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--muted)}
   #panel .close:hover{background:var(--bg);color:var(--ink)}
   #panel .body{padding:18px 26px 30px;overflow:auto;flex:1;overscroll-behavior:contain}
@@ -122,7 +148,7 @@
     body.has-sel header{opacity:0}
     #side{top:auto;bottom:62px;left:0;right:0;width:auto;max-height:none;overflow:visible;padding:0}
     #side h4,#mats h4{display:none}
-    nav#systems{flex-direction:row;overflow-x:auto;padding:0 12px}
+    nav#systems{flex-direction:row;overflow-x:auto;padding:0 12px;scrollbar-width:none}
     #mats{left:0;right:0;bottom:104px}
     #mats .row{display:flex;gap:4px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
     .mat-btn{flex:none;width:62px;font-size:10.5px;gap:4px}
@@ -133,6 +159,10 @@
     #controls .btn{padding:8px 11px;font-size:12px;white-space:nowrap}
     #controls .slider{padding:5px 11px;font-size:12px} #controls .slider input{width:52px}
     #beta{left:auto;right:12px;transform:none;top:16px;font-size:10px}
+    header h1 br.m{display:inline}
+    #docs{top:112px;left:16px;right:auto;gap:6px}
+    #docs .btn{padding:7px 11px;font-size:10.5px}
+    body.has-sel #docs{opacity:0;pointer-events:none}
 
     aside#panel{top:auto;left:0;right:0;bottom:0;width:auto;height:88vh;height:88dvh;border-radius:18px 18px 0 0;
       transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px -12px rgba(40,30,20,.35)}
@@ -160,7 +190,7 @@
 
 <header id="hdr">
   <div class="kicker">Arquitectura en tierra</div>
-  <h1>Bahareque<br>Joya de Cerén</h1>
+  <h1>Bahareque<br class="m"> Cerén</h1>
   <p>Explora el sistema constructivo. Haz clic en un elemento del modelo o en la lista para ver cómo funciona.</p>
 </header>
 
@@ -174,6 +204,18 @@
   <button class="btn" id="btnReset">↺ Vista general</button>
   <label class="slider">Despiece <input type="range" id="explode" min="0" max="1" step="0.01" value="0"></label>
   <button class="btn" id="btnRotate">Rotación auto</button>
+</div>
+
+<nav id="docs">
+  <button class="btn" data-doc="anexos">Anexos</button>
+  <button class="btn" data-doc="proceso">Proceso</button>
+</nav>
+
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-close" aria-label="Cerrar">✕</button>
+  <button class="lb-prev" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Siguiente">›</button>
 </div>
 
 <div id="tip"></div>
@@ -192,6 +234,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 // Selección con el mouse acelerada (árbol de volúmenes en lugar de probar cada triángulo)
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -259,6 +304,21 @@ const MATERIALES = [
   { id:'piedra',   corto:'Piedra',       nombre:'Piedra',                        foto:'', textura:'piedra',
     elementos:['Piso Empedrado', 'Zapata Combinada Encadenada en Concreto Ciclópeo'] },
 ];
+/* Documentación: anexos (PDF en la carpeta anexos/) y galería del proceso (fotos en la carpeta proceso/) */
+const DOCUMENTOS = {
+  anexos: { tipo:'doc', id:'anexos', nombre:'Anexos',
+    lead:'Documentos de referencia sobre el bahareque de Joya de Cerén y su construcción.',
+    archivos:[
+      { titulo:'Bahareque Cerén', autor:'Wilfredo Carazas Aedo', paginas:30, peso:'19,6 MB',
+        src:'anexos/bahareque-ceren-carazas.pdf' },
+      { titulo:'Guía de Construcción Parasísmica', detalle:'Anexo, págs. 20 a 28', paginas:28, peso:'4,7 MB',
+        src:'anexos/guia-construccion-parasismica-anexo.pdf' },
+    ] },
+  proceso: { tipo:'doc', id:'proceso', nombre:'Proceso', lead:'',
+    imagenes:[ /* {src:'proceso/01.webp', cap:'…'} */ ] },
+};
+const LISTA_DOCS = [DOCUMENTOS.anexos, DOCUMENTOS.proceso];
+
 // Coincidencia por nombre de capa (tolera que en Rhino se agregue algo al final, ej. ' 1/4"')
 // (Fierro y Hierro cuentan como lo mismo, por si el modelo trae el nombre antiguo)
 const coincide = (capa, clave) => { capa = nombreVisible(capa); clave = nombreVisible(clave);
@@ -319,6 +379,14 @@ const DIR_HOME = new THREE.Vector3(-1.05, 0.72, 1.0).normalize();
 const world = new THREE.Group();
 scene.add(world);
 
+// Líneas de contorno (aristas a más de 30°)
+const TINTA = '#2e261f', LINEA_ANCHO = 1.25, LINEA_OP = 0.78;
+function lineas(pos, mat){
+  const ln = new LineSegments2(new LineSegmentsGeometry().setPositions(pos), mat);
+  ln.raycast = ()=>{};
+  return ln;
+}
+
 function crearElemento(node){
   const ex = node.userData || {};
   const sk = ex.sistema || 'Otros';
@@ -341,7 +409,9 @@ function crearElemento(node){
              polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
   e.gmat = new THREE.MeshLambertMaterial({color:e.base.clone(), side:THREE.DoubleSide, transparent:true, opacity:1,
              depthWrite:false, forceSinglePass:true, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
-  e.emat = new THREE.LineBasicMaterial({color:'#3a3027', transparent:true, opacity:.3, depthWrite:false});
+  // Línea de dibujo: tinta oscura con grosor real (como un dibujo axonométrico)
+  e.emat = new LineMaterial({color:TINTA, linewidth:LINEA_ANCHO, transparent:true, opacity:LINEA_OP, depthWrite:false});
+  e.emat.resolution.set(innerWidth, innerHeight);
   s.elementos.push(e); ELEMENTOS.push(e); POR_CAPA[e.capa] = e;
   return e;
 }
@@ -379,8 +449,8 @@ new GLTFLoader().load('modelo/bahareque.glb?v=' + VERSION_MODELO, gltf=>{
       if (edges){
         if (piezasMoviles && list.length === 1){
           // aristas propias de la pieza (se mueven con ella en el despiece)
-          const ln = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30), e.emat);
-          ln.raycast = ()=>{}; mesh.add(ln); e.lines.push(ln);
+          const ln = lineas(new THREE.EdgesGeometry(mesh.geometry, 30).attributes.position.array, e.emat);
+          mesh.add(ln); e.lines.push(ln);
         } else {
           const v = new THREE.Vector3();
           for (const m of list) for (let i=0;i<edges.length;i+=3){
@@ -393,10 +463,8 @@ new GLTFLoader().load('modelo/bahareque.glb?v=' + VERSION_MODELO, gltf=>{
       node.add(mesh); e.meshes.push(mesh); pickables.push(mesh);
     }
     if (edgePos.length){
-      const eg = new THREE.BufferGeometry();
-      eg.setAttribute('position', new THREE.Float32BufferAttribute(edgePos,3));
-      const ln = new THREE.LineSegments(eg, e.emat);
-      ln.raycast = ()=>{}; node.add(ln); e.lines.push(ln);
+      const ln = lineas(new Float32Array(edgePos), e.emat);
+      node.add(ln); e.lines.push(ln);
     }
   }
   SISTEMAS.sort((a,b)=> a.key.localeCompare(b.key, 'es', {numeric:true}));
@@ -572,6 +640,22 @@ function llenarPanel(){
         <button class="btn" data-sis="${SISTEMAS.indexOf(prev)}">← ${prev.nombre}</button>
         <button class="btn" data-sis="${SISTEMAS.indexOf(next)}">${next.nombre} →</button>
       </div>`;
+  } else if (sel.tipo==='doc'){
+    const d = sel.obj, otro = d.id==='anexos' ? DOCUMENTOS.proceso : DOCUMENTOS.anexos;
+    pCrumb.textContent = 'Documentación'; pCrumb.classList.add('static'); pCrumb.onclick = null;
+    pTitle.textContent = d.nombre;
+    pBody.innerHTML = d.id==='anexos' ? `
+      <p class="lead">${pendiente(d.lead)}</p>
+      ${d.archivos.map(a=>`<div class="doc-card"><div class="ico">PDF</div><div>
+        <h5>${a.titulo}</h5>
+        <p class="meta">${[a.autor, a.detalle, a.paginas+' págs.', a.peso].filter(Boolean).join(' · ')}</p>
+        <div class="acts"><a class="btn" href="${a.src}" target="_blank" rel="noopener">Abrir</a><a class="btn" href="${a.src}" download>Descargar</a></div>
+      </div></div>`).join('')}
+      <div class="navrow"><span></span><button class="btn" data-doc="${otro.id}">${otro.nombre} →</button></div>`
+    : `
+      <p class="lead">${pendiente(d.lead)}</p>
+      ${galeria(d.imagenes)}
+      <div class="navrow"><button class="btn" data-doc="${otro.id}">← ${otro.nombre}</button><span></span></div>`;
   } else if (sel.tipo==='mat'){
     const m = sel.obj;
     pCrumb.textContent = 'Material básico'; pCrumb.classList.add('static'); pCrumb.onclick = null;
@@ -613,6 +697,10 @@ function llenarPanel(){
   pBody.querySelectorAll('[data-el]').forEach(b=> b.onclick = ()=> seleccionar(ELEMENTOS[+b.dataset.el]));
   pBody.querySelectorAll('[data-sis]').forEach(b=> b.onclick = ()=> seleccionar(SISTEMAS[+b.dataset.sis]));
   pBody.querySelectorAll('[data-mat]').forEach(b=> b.onclick = ()=> seleccionar(MATERIALES[+b.dataset.mat]));
+  pBody.querySelectorAll('[data-doc]').forEach(b=> b.onclick = ()=> seleccionar(DOCUMENTOS[b.dataset.doc]));
+  // Las imágenes de cualquier galería se abren en grande
+  const fotos = [...pBody.querySelectorAll('.gallery img')];
+  fotos.forEach((im,k)=> im.onclick = ()=> abrirVisor(fotos.map(x=>({src:x.src, cap:x.alt})), k));
   pBody.scrollTop = 0;
   pBody.classList.remove('in'); void pBody.offsetWidth; pBody.classList.add('in');
 }
@@ -657,22 +745,37 @@ pTop.addEventListener('pointerup', ()=>{
   }
   drag = null;
   const antes = sheet; aplicarSheet(st);
-  if (st !== antes) enfocar(activos());
+  if (st !== antes) encuadreActual();
 });
 
 /* =====================================================================
    6. SELECCIÓN, FANTASMA Y CÁMARA
    ===================================================================== */
 let sel = null, camTween = null;
-const activos = () => !sel ? [] : sel.tipo==='el' ? [sel.obj] : sel.obj.elementos;
+const activos = () => !sel || sel.tipo==='doc' ? [] : sel.tipo==='el' ? [sel.obj] : sel.obj.elementos;
+const docBtns = [...document.querySelectorAll('#docs [data-doc]')];
+docBtns.forEach(b=> b.onclick = ()=> (sel && sel.obj===DOCUMENTOS[b.dataset.doc]) ? reset() : seleccionar(DOCUMENTOS[b.dataset.doc]));
+
+// Visor de imágenes
+const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+let lbLista = [], lbI = 0;
+function mostrarVisor(){ const f = lbLista[lbI]; lbImg.src = f.src; lbImg.alt = f.cap||''; lbCap.textContent = f.cap||''; }
+function abrirVisor(lista, i){ lbLista = lista; lbI = i; lb.classList.toggle('single', lista.length < 2); mostrarVisor(); lb.classList.add('on'); }
+const cerrarVisor = ()=> lb.classList.remove('on');
+const pasarVisor = d => { lbI = (lbI + d + lbLista.length) % lbLista.length; mostrarVisor(); };
+lb.querySelector('.lb-close').onclick = cerrarVisor;
+lb.querySelector('.lb-prev').onclick = ()=> pasarVisor(-1);
+lb.querySelector('.lb-next').onclick = ()=> pasarVisor(1);
+lb.onclick = ev=> { if (ev.target === lb) cerrarVisor(); };
 
 function seleccionar(obj){
   const primera = !sel;
-  sel = { tipo: obj.tipo==='mat' ? 'mat' : obj.elementos ? 'sis' : 'el', obj };
+  sel = { tipo: (obj.tipo==='mat' || obj.tipo==='doc') ? obj.tipo : obj.elementos ? 'sis' : 'el', obj };
   const act = activos(), sis = sel.tipo==='sis' ? obj : sel.tipo==='el' ? obj.sistema : null;
+  const esDoc = sel.tipo==='doc';          // en anexos y proceso el modelo se ve completo, sin fantasma
   document.body.classList.add('has-sel');
   for (const e of ELEMENTOS){
-    e.fadeTarget = act.includes(e) ? 0 : 1;
+    e.fadeTarget = esDoc || act.includes(e) ? 0 : 1;
     e.btn.classList.toggle('active', sel.tipo==='el' && e===obj);
     e.btn.classList.toggle('in-sel', act.includes(e));
   }
@@ -681,10 +784,16 @@ function seleccionar(obj){
     s.btn.classList.toggle('active', sel.tipo==='sis' && s===obj);
   }
   for (const m of MATERIALES) m.btn?.classList.toggle('active', m===obj);
+  docBtns.forEach(b=> b.classList.toggle('active', DOCUMENTOS[b.dataset.doc]===obj));
   if (esMovil()) aplicarSheet(primera ? 'mid' : sheet);
   resaltar(null);
   llenarPanel();
-  enfocar(act);
+  esDoc ? verTodo() : enfocar(act);
+}
+// Encuadra el modelo completo en la zona libre, desde la dirección actual de la cámara
+function verTodo(dir = camera.position.clone().sub(controls.target).normalize()){
+  const v = encuadrar(new THREE.Box3().setFromObject(world), dir);
+  volar(v.pos, v.target, 1100, v.off);
 }
 
 function reset(){
@@ -693,6 +802,7 @@ function reset(){
   for (const e of ELEMENTOS){ e.fadeTarget = 0; e.btn.classList.remove('active','in-sel'); }
   for (const s of SISTEMAS){ s.wrap.classList.remove('open'); s.btn.classList.remove('active'); }
   for (const m of MATERIALES) m.btn?.classList.remove('active');
+  docBtns.forEach(b=> b.classList.remove('active'));
   const v = encuadrar(new THREE.Box3().setFromObject(world), DIR_HOME);
   volar(v.pos, v.target, 1100, v.off);
 }
@@ -703,11 +813,12 @@ function areaLibre(){
   const W = innerWidth, H = innerHeight;
   if (!esMovil()){
     const left = Math.max(hdr.getBoundingClientRect().right, side.getBoundingClientRect().right) + 28;
-    const right = sel ? W - 16 - panel.offsetWidth - 28 : W - 28;
+    const right = sel ? W - 16 - panel.offsetWidth - 28 : W - left;   // sin selección: márgenes iguales, modelo centrado
     return { left, right, top:56, bottom:Math.min(H - 76, mats.getBoundingClientRect().top - 8) };
   }
   return sel ? { left:10, right:W-10, top:20, bottom:bordeSuperiorSheet() - 10 }
-             : { left:10, right:W-10, top:hdr.getBoundingClientRect().bottom + 14, bottom:mats.getBoundingClientRect().top - 8 };
+             : { left:10, right:W-10, top:Math.max(hdr.getBoundingClientRect().bottom, document.getElementById('docs').getBoundingClientRect().bottom) + 14,
+                 bottom:mats.getBoundingClientRect().top - 8 };
 }
 
 // Cámara que encaja una caja dentro de la zona libre, mirando en la dirección dada
@@ -801,10 +912,16 @@ document.getElementById('btnReset').onclick = reset;
 document.getElementById('pClose').onclick = reset;
 btnRotate.onclick = ()=>{ controls.autoRotate = !controls.autoRotate; btnRotate.classList.toggle('on', controls.autoRotate); };
 addEventListener('keydown', ev=>{
+  if (lb.classList.contains('on')){
+    if (ev.key==='Escape') cerrarVisor();
+    if (ev.key==='ArrowRight') pasarVisor(1);
+    if (ev.key==='ArrowLeft') pasarVisor(-1);
+    return;
+  }
   if (ev.key==='Escape') reset();
   if (sel && (ev.key==='ArrowRight'||ev.key==='ArrowLeft')){
     const d = ev.key==='ArrowRight'?1:-1;
-    const list = sel.tipo==='sis' ? SISTEMAS : sel.tipo==='mat' ? MATERIALES : ELEMENTOS, i = list.indexOf(sel.obj);
+    const list = sel.tipo==='sis' ? SISTEMAS : sel.tipo==='mat' ? MATERIALES : sel.tipo==='doc' ? LISTA_DOCS : ELEMENTOS, i = list.indexOf(sel.obj);
     seleccionar(list[(i+d+list.length)%list.length]);
   }
 });
@@ -817,7 +934,8 @@ let reencuadrar = false;   // al soltar el control, la cámara se ajusta para qu
 explodeInput.onchange = ()=> { reencuadrar = true; };
 function encuadreActual(){
   const dir = camera.position.clone().sub(controls.target).normalize();
-  if (sel) return enfocar(activos());
+  if (sel && sel.tipo!=='doc') return enfocar(activos());
+  if (sel) return verTodo();
   const v = encuadrar(new THREE.Box3().setFromObject(world), dir);
   volar(v.pos, v.target, 1100, v.off);
 }
@@ -861,7 +979,7 @@ function frame(now){
     const ghost = e.fade > 0.001;
     e.gmat.color.lerpColors(e.base, GREY, Math.min(1, e.fade*1.4));
     e.gmat.opacity = 1 - 0.9*e.fade;
-    e.emat.opacity = 0.3 - 0.2*e.fade;
+    e.emat.opacity = LINEA_OP - (LINEA_OP - 0.07)*e.fade;
     for (const m of e.meshes) m.material = ghost ? e.gmat : e.mat;
     needsRender = true;
   }
@@ -893,6 +1011,7 @@ addEventListener('resize', ()=>{
   camera.aspect = innerWidth/innerHeight;
   const o = desplazamientoVista(); vo.x = o.x; vo.y = o.y; aplicarVO();
   renderer.setSize(innerWidth, innerHeight);
+  for (const e of ELEMENTOS) e.emat.resolution.set(innerWidth, innerHeight);
   if (sel && esMovil()) aplicarSheet(sheet);
   invalidate();
 });
