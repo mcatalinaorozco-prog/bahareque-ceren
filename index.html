@@ -158,10 +158,10 @@
 
   /* ---------- Celular: panel inferior deslizable ---------- */
   @media (max-width: 820px){
-    header{left:16px;top:16px;transition:opacity .4s} header p{display:none}
+    header{left:16px;top:40px;transition:opacity .4s} header p{display:none}
     header h1{font-size:34px;line-height:1.1;margin:6px 0 10px}
     header .kicker{font-size:9.5px;letter-spacing:.12em}
-    #unal{top:18px;right:14px} #unal .txt{display:none} #unal svg{width:52px}
+    #unal{top:42px;right:14px} #unal .txt{display:none} #unal svg{width:52px}
     body.has-sel #unal{opacity:0}
     body.has-sel header{opacity:0}
     #side{top:auto;bottom:62px;left:0;right:0;width:auto;max-height:none;overflow:visible;padding:0}
@@ -176,9 +176,9 @@
     #controls{left:12px;right:12px;bottom:16px;flex-wrap:nowrap;gap:6px}
     #controls .btn{padding:8px 11px;font-size:12px;white-space:nowrap}
     #controls .slider{padding:5px 11px;font-size:12px} #controls .slider input{width:52px}
-    #beta{left:16px;transform:none;top:152px;font-size:9.5px;padding:4px 10px}
-    body.has-sel #beta{opacity:0}
-    #docs{top:112px;bottom:auto;left:16px;right:auto;gap:6px}
+    /* rótulo de prueba centrado arriba, como en computador; el encabezado baja para dejarle espacio */
+    #beta{top:10px;font-size:9.5px;padding:4px 11px}
+    #docs{top:136px;bottom:auto;left:16px;right:auto;gap:6px}
     #docs .btn{padding:7px 11px;font-size:10.5px}
     body.has-sel #docs{opacity:0;pointer-events:none}
 
