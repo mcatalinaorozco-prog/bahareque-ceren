@@ -28,13 +28,15 @@
   header p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
 
   /* Índice: sistemas y elementos */
-  #side{position:fixed;left:20px;top:175px;width:270px;max-height:calc(100vh - 255px);overflow:auto;padding-right:4px}
-  #side h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px 10px}
+  #side{position:fixed;left:20px;top:175px;width:270px;max-height:calc(100vh - 175px - 200px);overflow:auto;padding-right:4px}
+  #side h4,#mats h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 6px 10px}
   nav#systems{display:flex;flex-direction:column;gap:2px}
 
   /* Materiales básicos: círculos con foto */
-  #mats{margin-top:22px}
-  #mats .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 4px;padding:2px 4px}
+  /* Barra inferior izquierda, encima de los controles de vista */
+  #mats{position:fixed;left:20px;bottom:70px}
+  #mats .row{display:flex;gap:2px;padding:4px 2px 2px}
+  .mat-btn{width:60px}
   .mat-btn{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;line-height:1.2;text-align:center;color:#4a433b;transition:opacity .3s}
   .mat-btn .disc{width:50px;height:50px;border-radius:50%;background-size:cover;background-position:center;
     box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 2px 6px -2px rgba(40,30,20,.35);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
@@ -118,10 +120,10 @@
   @media (max-width: 820px){
     header{left:16px;top:16px;transition:opacity .4s} header p{display:none}
     body.has-sel header{opacity:0}
-    #side{top:auto;bottom:62px;left:0;right:0;width:auto;max-height:none;overflow:visible;padding:0;display:flex;flex-direction:column-reverse;gap:8px}
-    #side h4{display:none}
+    #side{top:auto;bottom:62px;left:0;right:0;width:auto;max-height:none;overflow:visible;padding:0}
+    #side h4,#mats h4{display:none}
     nav#systems{flex-direction:row;overflow-x:auto;padding:0 12px}
-    #mats{margin:0}
+    #mats{left:0;right:0;bottom:104px}
     #mats .row{display:flex;gap:4px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
     .mat-btn{flex:none;width:62px;font-size:10.5px;gap:4px}
     .mat-btn .disc{width:40px;height:40px}
@@ -165,8 +167,8 @@
 <div id="side">
   <h4>Sistemas</h4>
   <nav id="systems"></nav>
-  <section id="mats"><h4>Materiales básicos</h4><div class="row" id="matRow"></div></section>
 </div>
+<section id="mats"><h4>Materiales básicos</h4><div class="row" id="matRow"></div></section>
 
 <div id="controls">
   <button class="btn" id="btnReset">↺ Vista general</button>
@@ -220,19 +222,22 @@ const ELEMENTOS_INFO = {
   'Varas Verticales de Caña':                         { color:'#b08a45' },
   'Varas Horizontales de Caña':                       { color:'#8a6a35' },
   'Arriostres de Caña':                               { color:'#c9a259' },
-  'Apoyos de Cubierta con Tubos de Fierro':           { color:'#8a8a87' },
+  // Los apoyos del corredor avanzan junto con el muro que tienen delante
+  'Apoyos de Cubierta con Tubos de Hierro':           { color:'#8a8a87', sigue: MUROS },
   // Los refuerzos de vanos acompañan al muro que los contiene durante el despiece
-  'Refuerzo Vanos en Mortero de Hormigón y Fierros':  { color:'#6f6d69', sigue: MUROS },
-  'Relleno de Mortero de Barro y Paja para Columnas': { color:'#d8c49b' },   // casi igual a los muros (mismo barro)
+  'Refuerzo Vanos en Mortero de Hormigón y Hierros':  { color:'#6f6d69', sigue: MUROS },
+  // Columnas de tierra (esquinas): se separan en diagonal, siguiendo a los dos muros que reciben
+  'Relleno de Mortero de Barro y Paja para Columnas': { color:'#d4b080', radial:0.34, esquina:true },   // mismo barro que los muros
   // Cada muro (objeto completo en Rhino) se separa hacia afuera según su eje
-  [MUROS]:                                            { color:'#dcc9a0', radial:0.34 },
-  'Cenefa de Madera Tratada':                         { color:'#946036' },
-  'Vigas de Madera Maciza':                           { color:'#6b4426' },
-  'Correas de Madera Maciza':                         { color:'#7a4e2a' },
-  'Tejas de Micro-concreto':                          { color:'#a3a09a', aristas:false },   // microcemento gris
-  'Corona de Cerramiento en Madera Maciza':           { color:'#8a6a4a' },
-  'Anclajes de Muro Techo con Fierro 3/8"':           { color:'#3d3d3d', aristas:false },
-  'Alambres de Fijación de Tejas':                    { color:'#4a4a4a', aristas:false },
+  [MUROS]:                                            { color:'#d8b585', radial:0.34 },
+  'Cenefa de Madera Tratada':                         { color:'#93633d' },
+  'Vigas de Madera Maciza':                           { color:'#a0703f' },
+  'Correas de Madera Maciza':                         { color:'#b0804d' },
+  // Las tejas (y sus alambres) se levantan un poco más que la estructura de madera
+  'Tejas de Micro-concreto':                          { color:'#86847f', aristas:false, despiece:[0,0.17,0] },   // microcemento gris
+  'Corona de Cerramiento en Madera Maciza':           { color:'#a57a4e' },
+  'Anclajes de Muro Techo con Hierro 3/8"':           { color:'#3d3d3d', aristas:false },
+  'Alambres de Fijación de Tejas':                    { color:'#4a4a4a', aristas:false, despiece:[0,0.17,0] },
 };
 
 /* Materiales básicos: agrupan elementos de distintos sistemas hechos con el mismo material.
@@ -247,10 +252,10 @@ const MATERIALES = [
     elementos:['Vigas de Madera Maciza', 'Correas de Madera Maciza', 'Cenefa de Madera Tratada', 'Corona de Cerramiento en Madera Maciza'] },
   { id:'hormigon', corto:'Hormigón',     nombre:'Hormigón y mortero de cemento', foto:'', textura:'hormigon', color:'#8f8a82',
     elementos:['Zapata Combinada Encadenada en Concreto Ciclópeo', 'Sobrecimiento en Bloques de Hormigón Hueco',
-               'Revestimiento de Arena y Cemento', 'Refuerzo Vanos en Mortero de Hormigón y Fierros', 'Tejas de Micro-concreto'] },
+               'Revestimiento de Arena y Cemento', 'Refuerzo Vanos en Mortero de Hormigón y Hierros', 'Tejas de Micro-concreto'] },
   { id:'hierro',   corto:'Hierro',       nombre:'Hierro y acero',                foto:'', textura:'hierro',
-    elementos:['Apoyos de Cubierta con Tubos de Fierro', 'Refuerzo Vanos en Mortero de Hormigón y Fierros',
-               'Anclajes de Muro Techo con Fierro 3/8"', 'Alambres de Fijación de Tejas'] },
+    elementos:['Apoyos de Cubierta con Tubos de Hierro', 'Refuerzo Vanos en Mortero de Hormigón y Hierros',
+               'Anclajes de Muro Techo con Hierro 3/8"', 'Alambres de Fijación de Tejas'] },
   { id:'piedra',   corto:'Piedra',       nombre:'Piedra',                        foto:'', textura:'piedra',
     elementos:['Piso Empedrado', 'Zapata Combinada Encadenada en Concreto Ciclópeo'] },
 ];
@@ -410,21 +415,29 @@ new GLTFLoader().load('modelo/bahareque.glb', gltf=>{
     e.node.getWorldQuaternion(qInv).invert();
     for (const pm of e.meshes){
       const b = new THREE.Box3().setFromObject(pm), pc = b.getCenter(new THREE.Vector3()), ps = b.getSize(new THREE.Vector3());
-      const d = ps.x < ps.z ? new THREE.Vector3(Math.sign(pc.x)||1,0,0) : new THREE.Vector3(0,0,Math.sign(pc.z)||1);
+      const d = e.esquina ? new THREE.Vector3(Math.sign(pc.x)||1, 0, Math.sign(pc.z)||1)     // columna de esquina: en diagonal
+              : ps.x < ps.z ? new THREE.Vector3(Math.sign(pc.x)||1,0,0) : new THREE.Vector3(0,0,Math.sign(pc.z)||1);
       pm.userData.dir = d.applyQuaternion(qInv);
     }
   }
-  // Piezas que siguen a otro elemento (refuerzos dentro de su muro): el muro con mayor intersección
+  // Piezas que siguen a otro elemento: el muro que las contiene (mayor intersección) o,
+  // si están fuera de los muros (apoyos del corredor), el muro que tienen delante
   for (const e of ELEMENTOS) if (e.sigue){
     const seguido = ELEMENTOS.find(x=> coincide(x.capa, e.sigue)); if (!seguido) continue;
     const destino = seguido.meshes;
+    const centroMuros = destino.reduce((bx,w)=> bx.union(new THREE.Box3().setFromObject(w)), new THREE.Box3()).getCenter(new THREE.Vector3());
+    const hacia = obj => { const c = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3()).sub(centroMuros); c.y = 0; return c.normalize(); };
     for (const pm of e.meshes){
       const b = new THREE.Box3().setFromObject(pm);
-      let best = null, bestV = -1;
+      let best = null, bestV = 0;
       for (const w of destino){
         const i = new THREE.Box3().setFromObject(w).intersect(b);
         const v = i.isEmpty() ? 0 : i.getSize(new THREE.Vector3()).toArray().reduce((p,q)=>p*q, 1);
         if (v > bestV){ bestV = v; best = w; }
+      }
+      if (!best){
+        const dp = hacia(pm);
+        best = destino.reduce((a,w)=> hacia(w).dot(dp) > hacia(a).dot(dp) ? w : a);
       }
       pm.userData.sigue = best;
     }
@@ -681,16 +694,16 @@ function reset(){
 }
 
 // Zona de pantalla libre (sin textos ni panel) donde debe quedar el objeto
-const hdr = document.getElementById('hdr'), side = document.getElementById('side');
+const hdr = document.getElementById('hdr'), side = document.getElementById('side'), mats = document.getElementById('mats');
 function areaLibre(){
   const W = innerWidth, H = innerHeight;
   if (!esMovil()){
     const left = Math.max(hdr.getBoundingClientRect().right, side.getBoundingClientRect().right) + 28;
     const right = sel ? W - 16 - panel.offsetWidth - 28 : W - 28;
-    return { left, right, top:56, bottom:H - 76 };
+    return { left, right, top:56, bottom:Math.min(H - 76, mats.getBoundingClientRect().top - 8) };
   }
   return sel ? { left:10, right:W-10, top:20, bottom:bordeSuperiorSheet() - 10 }
-             : { left:10, right:W-10, top:hdr.getBoundingClientRect().bottom + 14, bottom:side.getBoundingClientRect().top - 8 };
+             : { left:10, right:W-10, top:hdr.getBoundingClientRect().bottom + 14, bottom:mats.getBoundingClientRect().top - 8 };
 }
 
 // Cámara que encaja una caja dentro de la zona libre, mirando en la dirección dada
@@ -806,9 +819,11 @@ function encuadreActual(){
 }
 
 function aplicarDespiece(){
-  const off = new THREE.Vector3();
+  const off = new THREE.Vector3(), extra = new THREE.Vector3();
   for (const e of ELEMENTOS){
-    off.fromArray(e.sistema.despiece).multiplyScalar(explode*modelSize);
+    off.fromArray(e.sistema.despiece);
+    if (e.despiece) off.add(extra.fromArray(e.despiece));     // desplazamiento propio del elemento (ej. tejas)
+    off.multiplyScalar(explode*modelSize);
     e.node.position.copy(e.node.userData.home).add(off);
     if (e.radial) for (const pm of e.meshes) if (pm.userData.dir)
       pm.position.copy(pm.userData.dir).multiplyScalar(explode*modelSize*e.radial);
