@@ -148,6 +148,7 @@
   .gallery figure.wide{grid-column:1 / -1}
   .gallery img,.gallery .ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block;background:var(--bg)}
   .gallery .ph{display:grid;place-items:center;border:1.5px dashed var(--line);color:var(--muted);font-size:12px;text-align:center;padding:10px}
+  #panel h3 .fecha{font-weight:400;letter-spacing:.06em;margin-left:6px;opacity:.75}
   .gallery figcaption{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.35}
   .navrow{display:flex;justify-content:space-between;margin-top:26px;gap:10px}
   .navrow .btn{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -327,6 +328,7 @@ const MATERIALES = [
     elementos:['Apoyos de Cubierta con Tubos de Hierro', 'Refuerzo Vanos en Mortero de Hormigón y Hierros',
                'Anclajes de Muro Techo con Hierro 3/8"', 'Alambres de Fijación de Tejas'] },
   { id:'piedra',   corto:'Piedra',       nombre:'Piedra',                        foto:'', textura:'piedra',
+    sinMaqueta:true,   // no se representó en la maqueta: no lleva «¿En maqueta?»
     elementos:['Piso Empedrado', 'Zapata Combinada Encadenada en Concreto Ciclópeo'] },
 ];
 /* Documentación: anexos (PDF en la carpeta anexos/) y galería del proceso (fotos en la carpeta proceso/) */
@@ -343,8 +345,22 @@ const DOCUMENTOS = {
   intro: { tipo:'doc', id:'intro', nombre:'Introducción', lead:'', texto:'', datos:[], imagenes:[], fuentes:[] },
   proceso: { tipo:'doc', id:'proceso', nombre:'Proceso',
     lead:'El proceso constructivo, paso a paso, en la maqueta a escala 1:10.',
-    imagenes:[ /* {src:'proceso/01.webp', cap:'…'} */ ] },
+    // Fotos en proceso/NN.webp, en orden de toma (convertidas desde la carpeta "Fotitos Proceso" del Drive)
+    etapas:[
+      { titulo:'Plano y primeras varas', fecha:'24 nov.', fotos:[1, 3] },
+      { titulo:'Trama de varas y amarres con hilo de cáñamo', fecha:'25 – 28 nov.', fotos:[4, 9] },
+      { titulo:'Unión de los muros', fecha:'3 dic.', fotos:[10, 14] },
+      { titulo:'Estructura completa', fecha:'3 dic.', fotos:[15, 19] },
+      { titulo:'Relleno de barro', fecha:'3 dic.', fotos:[20, 25] },
+      { titulo:'Cubierta y maqueta terminada', fecha:'4 dic.', fotos:[26, 29] },
+    ],
+    imagenes:[] },
 };
+for (const e of DOCUMENTOS.proceso.etapas){
+  e.imagenes = [];
+  for (let n = e.fotos[0]; n <= e.fotos[1]; n++)
+    e.imagenes.push({ src:`proceso/${String(n).padStart(2,'0')}.webp`, cap:`${e.titulo} · ${e.fecha}` });
+}
 const LISTA_DOCS = [DOCUMENTOS.intro, DOCUMENTOS.proceso, DOCUMENTOS.anexos];
 
 /* Textos e imágenes: vienen de contenido.json, que se genera desde los .txt de 01_info y 03_sistemas
@@ -727,7 +743,7 @@ const pCrumb = document.getElementById('pCrumb'), pTitle = document.getElementBy
 const galeria = imgs => {
   const list = imgs.length ? imgs : [{src:'',cap:''},{src:'',cap:''}];
   return `<div class="gallery">${list.map((im,k)=>`<figure class="${k===0&&list.length%2?'wide':''}">
-    ${im.src ? `<img src="${im.src}" alt="${im.cap||''}" loading="lazy">` : `<div class="ph">Imagen pendiente</div>`}
+    ${im.src ? `<img src="${im.src}" alt="${im.alt||im.cap||''}" loading="lazy">` : `<div class="ph">Imagen pendiente</div>`}
     ${im.cap?`<figcaption>${im.cap}</figcaption>`:''}</figure>`).join('')}</div>`;
 };
 const pendiente = txt => txt || `<span style="color:var(--muted)">${PENDIENTE}</span>`;
@@ -796,7 +812,9 @@ function llenarPanel(){
       ${navDocs}`
     : `
       ${lead}
-      ${galeria(d.imagenes)}
+      ${d.etapas?.length
+        ? d.etapas.map((e,k)=>`<h3>${k+1}. ${e.titulo} <span class="fecha">${e.fecha}</span></h3>${galeria(e.imagenes.map(im=>({src:im.src, alt:im.cap})))}`).join('')
+        : galeria(d.imagenes)}
       ${navDocs}`;
   } else if (sel.tipo==='mat'){
     const m = sel.obj;
@@ -811,8 +829,8 @@ function llenarPanel(){
       <h3>Dónde se usa</h3>
       ${porSistema.map(([s,l])=>`<p class="sub">${s.nombre}</p>
         <div class="chips">${l.map(e=>`<button data-el="${ELEMENTOS.indexOf(e)}"><i style="background:${e.color}"></i>${e.nombre}</button>`).join('')}</div>`).join('')}
-      <h3>¿En maqueta?</h3>
-      <p>${m.maqueta || '<span style="color:var(--muted)">Por definir: cómo se representó este material en la maqueta real.</span>'}</p>
+      ${m.sinMaqueta ? '' : `<h3>¿En maqueta?</h3>
+      <p>${m.maqueta || '<span style="color:var(--muted)">Por definir: cómo se representó este material en la maqueta real.</span>'}</p>`}
       ${m.maquetaImagenes.length ? galeria(m.maquetaImagenes) : ''}
       ${m.descripcion ? `<h3>Características</h3><p>${m.descripcion}</p>` : ''}
       ${lista(m.propiedades)}
